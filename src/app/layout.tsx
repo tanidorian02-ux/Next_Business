@@ -1,0 +1,37 @@
+import type { Metadata } from 'next';
+import { DM_Mono, Syne } from 'next/font/google';
+import './globals.css';
+
+const syne = Syne({
+  subsets: ['latin'],
+  weight: ['700'],
+  variable: '--font-display',
+});
+
+const dmMono = DM_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  variable: '--font-body',
+});
+
+export const metadata: Metadata = {
+  title: 'DD2 Partners | Business Locatie',
+  description: 'Ontdek de TOPbedrijven waar u direct mee kan connecteren. DD2 Business Partners netwerk in Lommel.',
+  icons: {
+    icon: '/logos/DD2-LOGO-NORM.png',
+  },
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="nl" className={`${syne.variable} ${dmMono.variable}`}>
+      <body className="bg-[#080808] font-body text-white antialiased">
+        {children}
+      </body>
+    </html>
+  );
+}
