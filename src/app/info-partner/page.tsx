@@ -1,8 +1,10 @@
 import Navbar from '@/components/shared/Navbar';
 import Footer from '@/components/shared/Footer';
-import { ArrowIcon, CheckIcon } from '@/components/shared/icons';
+import PageHeader from '@/components/shared/PageHeader';
+import CtaSection from '@/components/shared/CtaSection';
+import { CheckIcon } from '@/components/shared/icons';
 
-export const metadata = { title: 'Info Partner | Word DD2 Business Partner' };
+export const metadata = { title: 'Partner Worden | DD2 Business Partner' };
 
 const networkingBenefits = [
   { title: 'Vergroot uw kansen', text: 'De beste kansen worden vaak binnen eigen netwerk gedeeld, vaak voor ze zelfs naar buiten komen.' },
@@ -40,7 +42,7 @@ const partnerships = [
     subtitle: 'Gezellig, persoonlijk en ongedwongen zaken doen.',
     text: 'In onze DD2 Man Cave organiseren we 4x per jaar een DD2 netwerkcafe. Ondernemers zijn vrij om aanwezig te zijn in een losse, aangename maar vooral persoonlijke sfeer.',
     items: [
-      'Toegang tot 4 DD2 Café\'s per jaar',
+      "Toegang tot 4 DD2 Café's per jaar",
       'Steeds voor 2 (business)personen',
       'Speciale edities: Garden Edition / Key-note Edition',
       'Table bites, finger food & drinks inbegrepen',
@@ -81,27 +83,65 @@ const partnerships = [
   },
 ];
 
+const partnerSummary = [
+  {
+    label: 'Events',
+    value: '10+',
+    text: 'Thema-events, DD2 Cafe, On Tour momenten en partner events per jaar.',
+  },
+  {
+    label: 'Toegang',
+    value: '2',
+    text: 'De formule is voorzien voor twee business personen per partnerbedrijf.',
+  },
+  {
+    label: 'Investering',
+    value: 'EUR 4.000',
+    text: 'Jaarlijkse partnerbijdrage, exclusief BTW.',
+  },
+];
+
+const partnerSteps = [
+  'U vraagt info aan via contact.',
+  'DD2 bekijkt samen met u of het netwerk bij uw bedrijf past.',
+  'Na bevestiging wordt uw bedrijf zichtbaar binnen het netwerk en de events.',
+];
+
 export default function InfoPartnerPage() {
   return (
     <div className="bg-[#080808] text-white">
       <Navbar activePath="/info-partner" />
 
-      {/* Page header */}
-      <section className="dd2-grid-bg border-b border-[#262626] pb-20 pt-32 md:pb-28 md:pt-40">
-        <div className="mx-auto max-w-[1400px] px-6">
-          <p className="text-xs uppercase tracking-[0.22em] text-[#C9A84C]">DD2 Connect</p>
-          <h1 className="mt-4 font-display text-[38px] sm:text-[52px] uppercase leading-[0.96] tracking-[-0.04em] md:text-[80px] lg:text-[108px]">
-            <span className="block text-white">Word DD2</span>
-            <span className="block text-[#C9A84C]">Business Partner</span>
-          </h1>
-          <p className="mt-8 max-w-2xl text-[15px] leading-[1.7] text-[#a3a3a3]">
-            Als opportuniteiten niet komen aankloppen, bouw dan een deur.
-          </p>
+      <PageHeader
+        eyebrow="Partner Worden"
+        titleWhite="Word DD2"
+        titleGold="Business Partner"
+        description="Alles wat u moet weten om DD2 business partner te worden: wat er inbegrepen is, welke events u krijgt, hoeveel het kost en hoe u de volgende stap zet."
+        primaryCta={{ label: 'Bekijk formule', href: '#partnership' }}
+        secondaryCta={{ label: 'Eerst netwerk begrijpen', href: '/dd2-connect' }}
+      />
+
+      <section className="border-b border-[#262626] bg-[#0b0b0b]">
+        <div className="mx-auto max-w-[1400px] px-6 py-14 md:py-20">
+          <div className="grid gap-4 md:grid-cols-3">
+            {partnerSummary.map((item) => (
+              <article key={item.label} className="border border-[#262626] bg-[#080808] p-6">
+                <p className="text-[10px] uppercase tracking-[0.22em] text-[#737373]">
+                  {item.label}
+                </p>
+                <div className="mt-3 font-display text-[34px] uppercase leading-none tracking-[-0.04em] text-[#C9A84C]">
+                  {item.value}
+                </div>
+                <p className="mt-4 text-[13px] leading-[1.65] text-[#a3a3a3]">
+                  {item.text}
+                </p>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* Intro */}
-      <section className="border-b border-[#262626]">
+      <section id="partnership" className="border-b border-[#262626]">
         <div className="mx-auto max-w-[1400px] px-6 py-20 md:py-28">
           <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
             <div>
@@ -118,7 +158,6 @@ export default function InfoPartnerPage() {
         </div>
       </section>
 
-      {/* Voordelen van netwerken */}
       <section className="border-b border-[#262626]">
         <div className="mx-auto max-w-[1400px] px-6 py-20 md:py-28">
           <h2 className="font-display text-[32px] uppercase leading-[1.02] tracking-[-0.04em] md:text-[44px]">
@@ -145,7 +184,6 @@ export default function InfoPartnerPage() {
         </div>
       </section>
 
-      {/* Het DD2 Connect Partnership */}
       <section className="border-b border-[#262626]">
         <div className="mx-auto max-w-[1400px] px-6 py-20 md:py-28">
           <div className="mb-16 grid gap-8 lg:grid-cols-[1fr_1fr] lg:items-end">
@@ -155,7 +193,8 @@ export default function InfoPartnerPage() {
               <span className="text-[#C9A84C]">Partnership</span>
             </h2>
             <p className="text-[15px] leading-[1.7] text-[#a3a3a3]">
-              Het Partnership bij DD2 betekent tal van interessante contactmomenten met ondernemers en ondersteuning op online- en offline visibiliteit.
+              Dit is de concrete partnerformule: de contactmomenten, zichtbaarheid
+              en ondersteuning die inbegrepen zijn in het DD2 partnership.
             </p>
           </div>
 
@@ -186,7 +225,6 @@ export default function InfoPartnerPage() {
         </div>
       </section>
 
-      {/* Pricing */}
       <section className="border-b border-[#262626]">
         <div className="mx-auto max-w-[1400px] px-6 py-20 md:py-28">
           <div className="border border-[#C9A84C] bg-[#0d0d0d] p-8 md:p-12">
@@ -213,28 +251,35 @@ export default function InfoPartnerPage() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="bg-[#C9A84C]">
-        <div className="mx-auto max-w-[1400px] px-6 py-16 md:py-20">
-          <div className="flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
+      <section className="border-b border-[#262626]">
+        <div className="mx-auto max-w-[1400px] px-6 py-20 md:py-28">
+          <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
             <div>
-              <h2 className="font-display text-[28px] uppercase leading-[1.02] tracking-[-0.04em] text-[#080808] md:text-[40px]">
-                Ja, ik wil DD2 business<br />partner worden.
+              <p className="text-xs uppercase tracking-[0.22em] text-[#C9A84C]">Zo wordt u partner</p>
+              <h2 className="mt-4 font-display text-[32px] uppercase leading-[1.02] tracking-[-0.04em] md:text-[44px]">
+                Een duidelijk traject naar deelname
               </h2>
-              <p className="mt-3 max-w-lg text-[14px] leading-[1.6] text-[#3a3a3a]">
-                Bent u overtuigd? Neem contact op en onze medewerkers nemen spoedig contact met u op. We heten u alvast WELKOM.
-              </p>
             </div>
-            <a
-              href="/contact"
-              className="inline-flex shrink-0 items-center gap-2 border-2 border-[#080808] bg-[#080808] px-8 py-4 text-xs uppercase tracking-[0.18em] text-white transition-colors duration-300 hover:bg-transparent hover:text-[#080808]"
-            >
-              Neem contact op
-              <ArrowIcon />
-            </a>
+            <div className="space-y-3">
+              {partnerSteps.map((step, index) => (
+                <div key={step} className="flex items-start gap-5 border border-[#262626] bg-[#0d0d0d] p-5">
+                  <span className="font-display text-[28px] leading-none tracking-[-0.04em] text-[#C9A84C]">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <p className="mt-1 text-[14px] leading-[1.65] text-[#a3a3a3]">{step}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
+
+      <CtaSection
+        heading={<>Ja, ik wil DD2 business<br />partner worden.</>}
+        subtitle="Bent u overtuigd? Neem contact op en onze medewerkers nemen spoedig contact met u op. We heten u alvast WELKOM."
+        ctaLabel="Neem contact op"
+        ctaHref="/contact"
+      />
 
       <Footer />
     </div>

@@ -34,6 +34,29 @@ function getCountdown(target: Date): CountdownUnit[] {
   ];
 }
 
+const quickActions = [
+  {
+    title: 'Ik wil partner worden',
+    text: 'Bekijk de formule, voordelen, events en investering.',
+    href: '/info-partner',
+  },
+  {
+    title: 'Ik wil een event organiseren',
+    text: 'Ontdek de ruimtes, mogelijkheden en sfeer van DD2 Venue.',
+    href: '/dd2-venue',
+  },
+  {
+    title: 'Ik zoek een DD2 partner',
+    text: 'Zoek gericht in het netwerk op naam, sector of expertise.',
+    href: '/partners',
+  },
+  {
+    title: 'Ik wil events bekijken',
+    text: 'Bekijk de kalender, nieuwsberichten en eventgalerijen.',
+    href: '/kalender',
+  },
+];
+
 export default function HomeExperience() {
   const [activeSlide, setActiveSlide] = useState(0);
   const [activeTestimonial, setActiveTestimonial] = useState(0);
@@ -77,7 +100,7 @@ export default function HomeExperience() {
 
   return (
     <div className="bg-[#080808] text-white">
-      <Navbar />
+      <Navbar activePath="/" />
 
       <main>
         <section className="dd2-grid-bg relative overflow-hidden border-b border-[#262626] pt-24 md:pt-28">
@@ -100,16 +123,17 @@ export default function HomeExperience() {
                 <span className="dd2-hero-line block text-[#737373]">werkt!</span>
               </h1>
 
-              <p className="dd2-hero-copy dd2-eyebrow mt-10 max-w-2xl text-[#C9A84C]">
-                Ontdek DD2-Connect in onze nieuwe online brochure
+              <p className="dd2-hero-copy mt-10 max-w-2xl text-[15px] leading-[1.7] text-[#d4d4d4] md:text-base">
+                DD2 combineert een krachtig business netwerk, een unieke eventlocatie
+                en een creatief media-team. Kies meteen wat u zoekt.
               </p>
 
               <div className="dd2-hero-actions mt-9 flex flex-col gap-4 sm:flex-row sm:items-center">
-                <a href="/dd2-connect" className="dd2-button dd2-button-primary">
-                  Ontdek DD2
+                <a href="/info-partner" className="dd2-button dd2-button-primary">
+                  Partner worden
                 </a>
-                <a href="/kalender" className="dd2-button dd2-button-outline">
-                  Bekijk kalender
+                <a href="/dd2-venue" className="dd2-button dd2-button-outline">
+                  Locatie huren
                 </a>
               </div>
             </div>
@@ -121,6 +145,41 @@ export default function HomeExperience() {
                 alt="DD2 emblem"
                 className="absolute left-[55%] top-[54%] w-[138%] max-w-none -translate-x-1/2 -translate-y-1/2 opacity-[0.72] mix-blend-screen md:w-[120%] lg:left-[58%] lg:top-[53%] lg:w-[125%]"
               />
+            </div>
+          </div>
+        </section>
+
+        <section className="border-b border-[#262626] bg-[#0b0b0b] px-6 py-14 md:py-20">
+          <div className="mx-auto max-w-[1400px]">
+            <div className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:items-start">
+              <div>
+                <p className="dd2-eyebrow text-[#C9A84C]">Snel naar de juiste info</p>
+                <h2 className="mt-4 font-display text-[32px] uppercase leading-[1.02] tracking-[-0.04em] text-white md:text-[46px]">
+                  Wat zoekt u vandaag?
+                </h2>
+              </div>
+
+              <div className="grid gap-3 sm:grid-cols-2">
+                {quickActions.map((action) => (
+                  <a
+                    key={action.href}
+                    href={action.href}
+                    className="group border border-[#262626] bg-[#080808] p-5 transition-colors duration-300 hover:border-[#C9A84C]"
+                  >
+                    <div className="flex items-start justify-between gap-4">
+                      <h3 className="font-display text-[20px] uppercase leading-[1.08] tracking-[-0.03em] text-white md:text-[24px]">
+                        {action.title}
+                      </h3>
+                      <span className="mt-1 text-[#C9A84C] transition-transform duration-300 group-hover:translate-x-1">
+                        <ArrowIcon />
+                      </span>
+                    </div>
+                    <p className="mt-4 text-[13px] leading-[1.6] text-[#a3a3a3]">
+                      {action.text}
+                    </p>
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
         </section>
@@ -148,7 +207,7 @@ export default function HomeExperience() {
               href="/dd2-connect"
               className="dd2-link inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-[#C9A84C]"
             >
-              Bekijk alle diensten
+              Ontdek de drie pijlers
               <ArrowIcon />
             </a>
           </div>
@@ -325,7 +384,7 @@ export default function HomeExperience() {
           <p className="dd2-section-copy mt-6 max-w-3xl">
             Als DD2 business partner ben je steeds van harte welkom op al onze
             netwerkevents. Wil je graag eens komen ervaren wat het DD2 netwerk
-            voor jou kan betekenen? Neem dan gerust even contact met ons op.
+            voor jou kan betekenen? Bekijk de kalender of lees meer over partner worden.
           </p>
 
           <div className="mt-10 border-[1.5px] border-[#262626] bg-[#C9A84C] p-6 text-[#080808] md:p-8">
@@ -375,12 +434,19 @@ export default function HomeExperience() {
             </div>
           </article>
 
-          <a href="/kalender" className="dd2-button dd2-button-primary mt-8 inline-flex">
-            <span className="inline-flex items-center gap-2">
-              <CalendarIcon />
-              Bekijk onze eventskalender
-            </span>
-          </a>
+          <div className="mt-8 flex flex-col gap-4 sm:flex-row">
+            <a href="/kalender" className="dd2-button dd2-button-primary inline-flex">
+              <span className="inline-flex items-center gap-2">
+                <CalendarIcon />
+                Bekijk eventskalender
+              </span>
+            </a>
+            <a href="/info-partner" className="dd2-button dd2-button-outline inline-flex">
+              <span className="inline-flex items-center gap-2">
+                Partner worden
+              </span>
+            </a>
+          </div>
         </section>
 
         <section className="dd2-grid-bg border-y border-[#262626] py-24 md:py-32">
@@ -400,8 +466,9 @@ export default function HomeExperience() {
 
             <div className="mt-16 grid gap-10 lg:grid-cols-3 lg:items-start">
               {throwbackCards.map((card, index) => (
-                <article
+                <a
                   key={card.title}
+                  href={card.href}
                   className={`group relative bg-white px-4 pb-6 pt-4 text-[#080808] transition-transform duration-300 ease-out ${
                     index === 0
                       ? '-rotate-[5deg] hover:-rotate-[7deg] lg:mt-6'
@@ -427,7 +494,7 @@ export default function HomeExperience() {
                       {card.date}
                     </div>
                   </div>
-                </article>
+                </a>
               ))}
             </div>
           </div>
@@ -450,7 +517,7 @@ export default function HomeExperience() {
 
           <div className="mt-12 grid gap-6 lg:grid-cols-3">
             {featuredPartners.map((partner) => (
-              <article key={partner.title} className="dd2-card group overflow-hidden">
+              <a key={partner.title} href={partner.href} className="dd2-card group block overflow-hidden">
                 <div className="dd2-media-frame aspect-[16/10] border-0 border-b border-[#262626]">
                   <img src={partner.image} alt={partner.title} className="dd2-media-image" />
                 </div>
@@ -462,13 +529,13 @@ export default function HomeExperience() {
                     {partner.subtitle}
                   </p>
                 </div>
-              </article>
+              </a>
             ))}
           </div>
 
           <div className="mt-10 flex flex-wrap items-center gap-4">
             <a
-              href="/info-partner"
+              href="/partners"
               className="dd2-link inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-[#C9A84C]"
             >
               Ontdek al onze partners

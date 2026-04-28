@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { DM_Mono, Syne } from 'next/font/google';
 import './globals.css';
+import NoraChatWidget from '@/components/nora/NoraChatWidget';
 
 const syne = Syne({
   subsets: ['latin'],
@@ -31,6 +32,7 @@ export default function RootLayout({
     <html lang="nl" className={`${syne.variable} ${dmMono.variable}`}>
       <body className="bg-[#080808] font-body text-white antialiased">
         {children}
+        <NoraChatWidget />
       </body>
     </html>
   );

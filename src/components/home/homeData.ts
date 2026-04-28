@@ -6,6 +6,7 @@ export type CountdownUnit = {
 export type NavItem = {
   href: string;
   label: string;
+  children?: NavItem[];
 };
 
 export type Pillar = {
@@ -19,12 +20,14 @@ export type ThrowbackCard = {
   title: string;
   date: string;
   image: string;
+  href: string;
 };
 
 export type FeaturedPartner = {
   title: string;
   subtitle: string;
   image: string;
+  href: string;
 };
 
 export type NewsItem = {
@@ -40,11 +43,19 @@ export type Testimonial = {
 };
 
 export const navItems: NavItem[] = [
-  { href: '/dd2-connect', label: 'Ontdek DD2' },
-  { href: '/kalender', label: 'DD2 Kalender' },
-  { href: '/#partners-spotlight', label: 'DD2-Partners' },
-  { href: '/eventsgalerij', label: 'Gallerij' },
-  { href: '/nieuws', label: 'Nieuws' },
+  { href: '/dd2-connect', label: 'DD2 Netwerk' },
+  { href: '/partners', label: 'Onze Partners' },
+  { href: '/dd2-venue', label: 'Locatie Huren' },
+  {
+    href: '/kalender',
+    label: 'Events & Media',
+    children: [
+      { href: '/kalender', label: 'Kalender' },
+      { href: '/nieuws', label: 'Nieuws' },
+      { href: '/eventsgalerij', label: 'Eventgalerij' },
+      { href: '/dd2-media', label: 'DD2 Media' },
+    ],
+  },
   { href: '/contact', label: 'Contact' },
 ];
 
@@ -84,19 +95,22 @@ export const carouselSlides = [
 
 export const throwbackCards: ThrowbackCard[] = [
   {
-    title: 'DD2 Connect: Night Sessions',
-    date: '12 Okt 2026',
+    title: 'DD2 OUTDOOR FESTIVAL – PLASAGE BEACHBAR',
+    date: 'juni 29th, 2025',
     image: '/gallery/events/plasage-beachbar-2025.jpg',
+    href: '/dd2-outdoor-festival-2025',
   },
   {
-    title: 'Gala Dinner & Awards',
-    date: '24 Nov 2026',
+    title: 'DD2 AROUND THE WORLD IN 80 MINUTES',
+    date: 'april 2nd, 2025',
     image: '/gallery/events/around-the-world-2025.jpg',
+    href: '/dd2-around-the-world-in-80-minutes',
   },
   {
-    title: 'End Of Year Network',
-    date: '15 Dec 2026',
+    title: 'DD2 ON TOUR BROUWERIJ MARTENS',
+    date: 'december 30th, 2024',
     image: '/gallery/events/brouwerij-martens-2024.jpg',
+    href: '/dd2-on-tour-brouwerij-martens',
   },
 ];
 
@@ -105,16 +119,19 @@ export const featuredPartners: FeaturedPartner[] = [
     title: 'Gepersonaliseerde Kleding',
     subtitle: 'februari 10th, 2022',
     image: '/gallery/services/lexsellent.jpg',
+    href: 'https://dd2.be/gepersonaliseerde-kleding/',
   },
   {
     title: 'Belgisch leger kiest voor veilige verwerking',
     subtitle: 'februari 4th, 2022',
     image: '/gallery/services/vanhees.jpg',
+    href: 'https://dd2.be/belgisch-leger-kiest-voor-veilige-verwerking/',
   },
   {
     title: 'Sleep Design Matrassenmaker',
     subtitle: 'februari 3rd, 2022',
     image: '/gallery/services/sleepdesign.jpg',
+    href: 'https://dd2.be/sleep-design-matrassenmaker/',
   },
 ];
 

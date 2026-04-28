@@ -1,6 +1,8 @@
 import Navbar from '@/components/shared/Navbar';
 import Footer from '@/components/shared/Footer';
-import { ArrowIcon } from '@/components/shared/icons';
+import PageHeader from '@/components/shared/PageHeader';
+import CtaSection from '@/components/shared/CtaSection';
+import SummarySlab from '@/components/shared/SummarySlab';
 
 export const metadata = { title: 'DD2 Connect | Het Netwerk Dat Werkt' };
 
@@ -19,26 +21,37 @@ const networkImages = [
   'network-6', 'network-7', 'network-8', 'network-9', 'network-10', 'network-11',
 ];
 
+const networkSummary = [
+  {
+    title: 'Ontmoeten',
+    text: 'Regelmatige events brengen ondernemers samen in een informele maar doelgerichte setting.',
+  },
+  {
+    title: 'Vertrouwen opbouwen',
+    text: 'Door elkaar beter te leren kennen ontstaat sneller vertrouwen en meer zakelijke gunfactor.',
+  },
+  {
+    title: 'Business activeren',
+    text: 'Het netwerk helpt opportuniteiten zichtbaar maken, delen en omzetten naar concrete contacten.',
+  },
+];
+
 export default function DD2ConnectPage() {
   return (
     <div className="bg-[#080808] text-white">
       <Navbar activePath="/dd2-connect" />
 
-      {/* Page header */}
-      <section className="dd2-grid-bg border-b border-[#262626] pt-32 pb-20 md:pt-40 md:pb-28">
-        <div className="mx-auto max-w-[1400px] px-6">
-          <p className="text-xs uppercase tracking-[0.22em] text-[#C9A84C]">DD2 Netwerk</p>
-          <h1 className="mt-4 font-display text-[38px] sm:text-[52px] uppercase leading-[0.96] tracking-[-0.04em] md:text-[80px] lg:text-[108px]">
-            <span className="block text-white">Het netwerk</span>
-            <span className="block text-[#C9A84C]">dat werkt</span>
-          </h1>
-          <p className="mt-8 max-w-2xl text-[15px] leading-[1.7] text-[#a3a3a3]">
-            Maximaal connecteren met andere ondernemers en bedrijven in een unieke en exclusieve locatie.
-          </p>
-        </div>
-      </section>
+      <PageHeader
+        eyebrow="DD2 Netwerk"
+        titleWhite="Het netwerk"
+        titleGold="dat werkt"
+        description="Begrijp hoe het DD2 netwerk werkt: wie u ontmoet, welke events u meemaakt en waarom de juiste contacten sneller tot concrete business leiden."
+        primaryCta={{ label: 'Partner worden', href: '/info-partner' }}
+        secondaryCta={{ label: 'Bekijk partners', href: '/partners' }}
+      />
 
-      {/* Quote */}
+      <SummarySlab items={networkSummary} />
+
       <section className="border-b border-[#262626]">
         <div className="mx-auto max-w-[1400px] px-6 py-20 md:py-28">
           <div className="border-l-2 border-[#C9A84C] pl-8 md:pl-12">
@@ -52,13 +65,17 @@ export default function DD2ConnectPage() {
         </div>
       </section>
 
-      {/* Benefits */}
       <section className="border-b border-[#262626]">
         <div className="mx-auto max-w-[1400px] px-6 py-20 md:py-28">
           <h2 className="font-display text-[36px] uppercase leading-[1.02] tracking-[-0.04em] md:text-[52px]">
-            <span className="text-white">Voordelen van het</span>{' '}
-            <span className="text-[#C9A84C]">DD2 Partnership</span>
+            <span className="text-white">Wat maakt het</span>{' '}
+            <span className="text-[#C9A84C]">netwerk waardevol?</span>
           </h2>
+          <p className="mt-5 max-w-3xl text-[15px] leading-[1.7] text-[#a3a3a3]">
+            Deze pagina legt de waarde van het netwerk uit. Wie de volledige
+            formule, prijs en voorwaarden wil bekijken, kan daarna gericht
+            doorgaan naar Partner Worden.
+          </p>
 
           <div className="mt-12 space-y-3">
             {benefits.map((benefit, i) => (
@@ -78,7 +95,6 @@ export default function DD2ConnectPage() {
         </div>
       </section>
 
-      {/* Network gallery */}
       <section className="border-b border-[#262626]">
         <div className="mx-auto max-w-[1400px] px-6 py-20 md:py-28">
           <h2 className="font-display text-[36px] uppercase leading-[1.02] tracking-[-0.04em] md:text-[52px]">
@@ -91,7 +107,7 @@ export default function DD2ConnectPage() {
               <div key={img} className="overflow-hidden border border-[#262626]">
                 <img
                   src={`/gallery/network/${img}.jpg`}
-                  alt={`DD2 netwerk`}
+                  alt="DD2 netwerk"
                   className="h-40 w-full object-cover transition-transform duration-500 hover:scale-105 md:h-52"
                   loading="lazy"
                 />
@@ -101,7 +117,6 @@ export default function DD2ConnectPage() {
         </div>
       </section>
 
-      {/* Why DD2 */}
       <section className="border-b border-[#262626]">
         <div className="mx-auto max-w-[1400px] px-6 py-20 md:py-28">
           <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
@@ -124,23 +139,11 @@ export default function DD2ConnectPage() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="bg-[#C9A84C]">
-        <div className="mx-auto max-w-[1400px] px-6 py-16 md:py-20">
-          <div className="flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
-            <h2 className="font-display text-[32px] uppercase leading-[1.02] tracking-[-0.04em] text-[#080808] md:text-[44px]">
-              Klaar om deel uit te maken<br />van het DD2 netwerk?
-            </h2>
-            <a
-              href="/contact"
-              className="inline-flex shrink-0 items-center gap-2 border-2 border-[#080808] bg-[#080808] px-8 py-4 text-xs uppercase tracking-[0.18em] text-white transition-colors duration-300 hover:bg-transparent hover:text-[#080808]"
-            >
-              Neem contact op
-              <ArrowIcon />
-            </a>
-          </div>
-        </div>
-      </section>
+      <CtaSection
+        heading={<>Wil je weten wat het<br />partnership concreet inhoudt?</>}
+        ctaLabel="Bekijk Partner Worden"
+        ctaHref="/info-partner"
+      />
 
       <Footer />
     </div>

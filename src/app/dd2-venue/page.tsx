@@ -1,5 +1,8 @@
 import Navbar from '@/components/shared/Navbar';
 import Footer from '@/components/shared/Footer';
+import PageHeader from '@/components/shared/PageHeader';
+import CtaSection from '@/components/shared/CtaSection';
+import SummarySlab from '@/components/shared/SummarySlab';
 import { ArrowIcon, CheckIcon } from '@/components/shared/icons';
 
 export const metadata = { title: 'DD2 Venue | There Is No Place Like DD2' };
@@ -32,7 +35,7 @@ const spaces = [
     text: 'Gasten ontvangen doen we bij DD2 in stijl. Kosten noch moeite worden gespaard om elke gast een unieke beleving te garanderen. Naast onze Main Room beschikken we over een afzonderlijke VIP bar en een hypermoderne keuken.',
     highlights: [
       'Luxe VIP bar met aanpasbare verlichting',
-      'Volledig uitgeruste bar met frigo\'s en koelruimte',
+      "Volledig uitgeruste bar met frigo's en koelruimte",
       'Gezellig lounge gedeelte aan de bar',
       'Mogelijkheid om VIP bar af te scheiden van de Main Room',
     ],
@@ -43,7 +46,7 @@ const spaces = [
     highlights: [
       'Gezellige bar met een unieke vibe',
       'Diverse ontspanningsmogelijkheden voorzien',
-      'Volledig uitgeruste bar met frigo\'s',
+      "Volledig uitgeruste bar met frigo's",
       'DD2 afterwork bar voor ontspannen netwerken',
     ],
   },
@@ -69,26 +72,43 @@ const spaces = [
   },
 ];
 
+const venueSummary = [
+  {
+    title: 'Voor business events',
+    text: 'Ideaal voor productlanceringen, presentaties, seminars, personeelsfeesten en netwerkevents.',
+  },
+  {
+    title: 'Alles op een plek',
+    text: 'Zalen, bar, keuken, audiovisuele faciliteiten en sfeer zitten samen in een all-in locatie.',
+  },
+  {
+    title: 'Ook voor partners',
+    text: 'DD2 business partners kunnen de locatie gebruiken met extra voordelen en kortingen.',
+  },
+];
+
+const venueSteps = [
+  'Vertel welk type event u wil organiseren.',
+  'DD2 bekijkt welke ruimte en opstelling het best past.',
+  'U krijgt een concreet voorstel voor locatie, flow en beleving.',
+];
+
 export default function DD2VenuePage() {
   return (
     <div className="bg-[#080808] text-white">
       <Navbar activePath="/dd2-venue" />
 
-      {/* Page header */}
-      <section className="dd2-grid-bg border-b border-[#262626] pb-20 pt-32 md:pb-28 md:pt-40">
-        <div className="mx-auto max-w-[1400px] px-6">
-          <p className="text-xs uppercase tracking-[0.22em] text-[#C9A84C]">DD2 Locatie</p>
-          <h1 className="mt-4 font-display text-[38px] sm:text-[52px] uppercase leading-[0.96] tracking-[-0.04em] md:text-[80px] lg:text-[108px]">
-            <span className="block text-white">There is no</span>
-            <span className="block text-[#C9A84C]">place like DD2</span>
-          </h1>
-          <p className="mt-8 max-w-3xl text-[15px] leading-[1.7] text-[#a3a3a3]">
-            Een unieke en inspirerende gloednieuwe business event locatie in Lommel met alle modernste technische en audiovisuele faciliteiten. Een all-in concept dat ieder bedrijfsevenement omtovert tot een succesvolle happening.
-          </p>
-        </div>
-      </section>
+      <PageHeader
+        eyebrow="DD2 Locatie"
+        titleWhite="There is no"
+        titleGold="place like DD2"
+        description="Een unieke en inspirerende gloednieuwe business event locatie in Lommel met alle modernste technische en audiovisuele faciliteiten. Een all-in concept dat ieder bedrijfsevenement omtovert tot een succesvolle happening."
+        primaryCta={{ label: 'Vraag info aan', href: '/contact' }}
+        secondaryCta={{ label: 'Bekijk locatie', href: '/fotogalerij' }}
+      />
 
-      {/* Event types */}
+      <SummarySlab items={venueSummary} />
+
       <section className="border-b border-[#262626]">
         <div className="mx-auto max-w-[1400px] px-6 py-20 md:py-28">
           <h2 className="font-display text-[32px] uppercase leading-[1.02] tracking-[-0.04em] md:text-[44px]">
@@ -123,7 +143,6 @@ export default function DD2VenuePage() {
         </div>
       </section>
 
-      {/* Venue photos */}
       <section className="border-b border-[#262626]">
         <div className="mx-auto max-w-[1400px] px-6 py-20 md:py-28">
           <h2 className="font-display text-[32px] uppercase leading-[1.02] tracking-[-0.04em] md:text-[44px]">
@@ -136,7 +155,7 @@ export default function DD2VenuePage() {
               <div key={p} className="group overflow-hidden border border-[#262626]">
                 <img
                   src={`/gallery/venue/${p}.jpg`}
-                  alt={`DD2 venue`}
+                  alt="DD2 venue"
                   className="h-36 w-full object-cover grayscale transition-all duration-500 group-hover:scale-105 group-hover:grayscale-0 sm:h-44"
                   loading="lazy"
                 />
@@ -154,7 +173,6 @@ export default function DD2VenuePage() {
         </div>
       </section>
 
-      {/* Spaces */}
       <section className="border-b border-[#262626]">
         <div className="mx-auto max-w-[1400px] px-6 py-20 md:py-28">
           <h2 className="font-display text-[32px] uppercase leading-[1.02] tracking-[-0.04em] md:text-[44px]">
@@ -186,14 +204,13 @@ export default function DD2VenuePage() {
         </div>
       </section>
 
-      {/* Video */}
       <section className="border-b border-[#262626]">
         <div className="mx-auto max-w-[1400px] px-6 py-20 md:py-28">
           <h2 className="font-display text-[32px] uppercase leading-[1.02] tracking-[-0.04em] md:text-[44px]">
             <span className="text-white">DD2 in </span>
             <span className="text-[#C9A84C]">vogelvlucht</span>
           </h2>
-          <div className="mt-10 border border-[#262626] overflow-hidden">
+          <div className="mt-10 overflow-hidden border border-[#262626]">
             <div className="relative w-full" style={{ paddingBottom: '56.25%' }}>
               <iframe
                 src="https://www.youtube.com/embed/lMv5B-qVcDQ?wmode=transparent"
@@ -207,23 +224,34 @@ export default function DD2VenuePage() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="bg-[#C9A84C]">
-        <div className="mx-auto max-w-[1400px] px-6 py-16 md:py-20">
-          <div className="flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
-            <h2 className="font-display text-[28px] uppercase leading-[1.02] tracking-[-0.04em] text-[#080808] md:text-[40px]">
-              Interesse in onze locatie<br />voor uw volgend event?
-            </h2>
-            <a
-              href="/contact"
-              className="inline-flex shrink-0 items-center gap-2 border-2 border-[#080808] bg-[#080808] px-8 py-4 text-xs uppercase tracking-[0.18em] text-white transition-colors duration-300 hover:bg-transparent hover:text-[#080808]"
-            >
-              Neem contact op
-              <ArrowIcon />
-            </a>
+      <section className="border-b border-[#262626]">
+        <div className="mx-auto max-w-[1400px] px-6 py-20 md:py-28">
+          <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+            <div>
+              <p className="text-xs uppercase tracking-[0.22em] text-[#C9A84C]">Volgende stap</p>
+              <h2 className="mt-4 font-display text-[32px] uppercase leading-[1.02] tracking-[-0.04em] md:text-[44px]">
+                Van idee naar concreet event
+              </h2>
+            </div>
+            <div className="space-y-3">
+              {venueSteps.map((step, index) => (
+                <div key={step} className="flex items-start gap-5 border border-[#262626] bg-[#0d0d0d] p-5">
+                  <span className="font-display text-[28px] leading-none tracking-[-0.04em] text-[#C9A84C]">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <p className="mt-1 text-[14px] leading-[1.65] text-[#a3a3a3]">{step}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
+
+      <CtaSection
+        heading={<>Interesse in onze locatie<br />voor uw volgend event?</>}
+        ctaLabel="Neem contact op"
+        ctaHref="/contact"
+      />
 
       <Footer />
     </div>

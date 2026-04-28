@@ -1,5 +1,6 @@
 import Navbar from '@/components/shared/Navbar';
 import Footer from '@/components/shared/Footer';
+import PageHeader from '@/components/shared/PageHeader';
 
 export const metadata = { title: 'DD2 Eventsgalerij | Onze Events in Beeld' };
 
@@ -35,21 +36,15 @@ export default function EventsgalerijPage() {
     <div className="bg-[#080808] text-white">
       <Navbar activePath="/eventsgalerij" />
 
-      {/* Page header */}
-      <section className="dd2-grid-bg border-b border-[#262626] pb-20 pt-32 md:pb-28 md:pt-40">
-        <div className="mx-auto max-w-[1400px] px-6">
-          <p className="text-xs uppercase tracking-[0.22em] text-[#C9A84C]">DD2 Gallerij</p>
-          <h1 className="mt-4 font-display text-[38px] sm:text-[52px] uppercase leading-[0.96] tracking-[-0.04em] md:text-[80px] lg:text-[108px]">
-            <span className="block text-white">Onze events</span>
-            <span className="block text-[#C9A84C]">in beeld</span>
-          </h1>
-          <p className="mt-8 max-w-2xl text-[15px] leading-[1.7] text-[#a3a3a3]">
-            DD2 events: gezellig, mooi, lekker en... mét rendement voor iedere netwerker.
-          </p>
-        </div>
-      </section>
+      <PageHeader
+        eyebrow="DD2 Gallerij"
+        titleWhite="Onze events"
+        titleGold="in beeld"
+        description="DD2 events: gezellig, mooi, lekker en... mét rendement voor iedere netwerker."
+        primaryCta={{ label: 'Bekijk kalender', href: '/kalender' }}
+        secondaryCta={{ label: 'Lees eventnieuws', href: '/nieuws' }}
+      />
 
-      {/* Gallery grid */}
       <section className="border-b border-[#262626]">
         <div className="mx-auto max-w-[1400px] px-6 py-20 md:py-28">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">

@@ -1,6 +1,8 @@
 import Navbar from '@/components/shared/Navbar';
 import Footer from '@/components/shared/Footer';
-import { ArrowIcon } from '@/components/shared/icons';
+import PageHeader from '@/components/shared/PageHeader';
+import CtaSection from '@/components/shared/CtaSection';
+import { CheckIcon } from '@/components/shared/icons';
 
 export const metadata = { title: 'DD2 Media | by STARBIZZ' };
 
@@ -34,26 +36,54 @@ const videos = [
   { title: 'DD2 | Promofilm', vimeoId: '317330296' },
 ];
 
+const mediaSummary = [
+  'Video en fotografie voor merken, events en ondernemers.',
+  'Concept, productie, montage en communicatie onder een dak.',
+  'Sterk inzetbaar voor partners die hun zichtbaarheid willen vergroten.',
+];
+
+const mediaSteps = [
+  {
+    title: 'Briefing',
+    text: 'We bepalen doel, boodschap, publiek en gewenste output.',
+  },
+  {
+    title: 'Productie',
+    text: 'DD2 Media werkt het verhaal, beeld en eventmateriaal professioneel uit.',
+  },
+  {
+    title: 'Publicatie',
+    text: 'U krijgt bruikbaar materiaal voor website, social media, events en campagnes.',
+  },
+];
+
 export default function DD2MediaPage() {
   return (
     <div className="bg-[#080808] text-white">
       <Navbar activePath="/dd2-media" />
 
-      {/* Page header */}
-      <section className="dd2-grid-bg border-b border-[#262626] pb-20 pt-32 md:pb-28 md:pt-40">
-        <div className="mx-auto max-w-[1400px] px-6">
-          <p className="text-xs uppercase tracking-[0.22em] text-[#C9A84C]">DD Media by STARBIZZ</p>
-          <h1 className="mt-4 font-display text-[38px] sm:text-[52px] uppercase leading-[0.96] tracking-[-0.04em] md:text-[80px] lg:text-[108px]">
-            <span className="block text-white">Pakkende verhalen</span>
-            <span className="block text-[#C9A84C]">creëren</span>
-          </h1>
-          <p className="mt-8 max-w-2xl text-[15px] leading-[1.7] text-[#a3a3a3]">
-            Sommige bedrijven maken films. DD2 Media creëert pakkende verhalen.
-          </p>
+      <PageHeader
+        eyebrow="DD Media by STARBIZZ"
+        titleWhite="Pakkende verhalen"
+        titleGold="creëren"
+        description="Sommige bedrijven maken films. DD2 Media creëert pakkende verhalen."
+        primaryCta={{ label: 'Bespreek project', href: '/contact' }}
+        secondaryCta={{ label: 'Bekijk services', href: '#services' }}
+      />
+
+      <section className="border-b border-[#262626] bg-[#0b0b0b]">
+        <div className="mx-auto max-w-[1400px] px-6 py-14 md:py-20">
+          <div className="grid gap-4 md:grid-cols-3">
+            {mediaSummary.map((item) => (
+              <div key={item} className="flex items-start gap-3 border border-[#262626] bg-[#080808] p-6">
+                <CheckIcon />
+                <p className="text-[14px] leading-[1.65] text-[#a3a3a3]">{item}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* Video banner */}
       <section className="border-b border-[#262626]">
         <div className="relative aspect-[21/9] w-full overflow-hidden">
           <video autoPlay muted loop playsInline className="h-full w-full object-cover opacity-80">
@@ -64,7 +94,6 @@ export default function DD2MediaPage() {
         </div>
       </section>
 
-      {/* Intro */}
       <section className="border-b border-[#262626]">
         <div className="mx-auto max-w-[1400px] px-6 py-20 md:py-28">
           <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
@@ -82,8 +111,7 @@ export default function DD2MediaPage() {
         </div>
       </section>
 
-      {/* Services */}
-      <section className="border-b border-[#262626]">
+      <section id="services" className="border-b border-[#262626]">
         <div className="mx-auto max-w-[1400px] px-6 py-20 md:py-28">
           <h2 className="font-display text-[32px] uppercase leading-[1.02] tracking-[-0.04em] md:text-[44px]">
             <span className="text-white">Alles voor een geslaagde</span>
@@ -109,7 +137,6 @@ export default function DD2MediaPage() {
         </div>
       </section>
 
-      {/* Portfolio */}
       <section className="border-b border-[#262626]">
         <div className="mx-auto max-w-[1400px] px-6 py-20 md:py-28">
           <h2 className="font-display text-[32px] uppercase leading-[1.02] tracking-[-0.04em] md:text-[44px]">
@@ -131,7 +158,6 @@ export default function DD2MediaPage() {
         </div>
       </section>
 
-      {/* Videos */}
       <section className="border-b border-[#262626]">
         <div className="mx-auto max-w-[1400px] px-6 py-20 md:py-28">
           <h2 className="font-display text-[32px] uppercase leading-[1.02] tracking-[-0.04em] md:text-[44px]">
@@ -141,7 +167,7 @@ export default function DD2MediaPage() {
 
           <div className="mt-10 grid gap-4 md:grid-cols-2">
             {videos.map((v) => (
-              <div key={v.vimeoId} className="border border-[#262626] bg-[#0d0d0d] overflow-hidden">
+              <div key={v.vimeoId} className="overflow-hidden border border-[#262626] bg-[#0d0d0d]">
                 <div className="relative w-full" style={{ paddingBottom: '56.25%' }}>
                   <iframe
                     src={`https://player.vimeo.com/video/${v.vimeoId}?autopause=0`}
@@ -162,23 +188,35 @@ export default function DD2MediaPage() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="bg-[#C9A84C]">
-        <div className="mx-auto max-w-[1400px] px-6 py-16 md:py-20">
-          <div className="flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
-            <h2 className="font-display text-[28px] uppercase leading-[1.02] tracking-[-0.04em] text-[#080808] md:text-[40px]">
-              Klaar om uw verhaal te<br />laten vertellen door DD2 Media?
+      <section className="border-b border-[#262626]">
+        <div className="mx-auto max-w-[1400px] px-6 py-20 md:py-28">
+          <div className="mb-10 max-w-3xl">
+            <p className="text-xs uppercase tracking-[0.22em] text-[#C9A84C]">Werkwijze</p>
+            <h2 className="mt-4 font-display text-[32px] uppercase leading-[1.02] tracking-[-0.04em] md:text-[44px]">
+              Van idee naar bruikbaar beeldmateriaal
             </h2>
-            <a
-              href="/contact"
-              className="inline-flex shrink-0 items-center gap-2 border-2 border-[#080808] bg-[#080808] px-8 py-4 text-xs uppercase tracking-[0.18em] text-white transition-colors duration-300 hover:bg-transparent hover:text-[#080808]"
-            >
-              Neem contact op
-              <ArrowIcon />
-            </a>
+          </div>
+          <div className="grid gap-4 md:grid-cols-3">
+            {mediaSteps.map((step, index) => (
+              <article key={step.title} className="border border-[#262626] bg-[#0d0d0d] p-6">
+                <span className="font-display text-[34px] leading-none tracking-[-0.04em] text-[rgba(201,168,76,0.28)]">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <h3 className="mt-4 font-display text-[22px] uppercase tracking-[-0.03em] text-[#C9A84C]">
+                  {step.title}
+                </h3>
+                <p className="mt-3 text-[13px] leading-[1.65] text-[#a3a3a3]">{step.text}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>
+
+      <CtaSection
+        heading={<>Klaar om uw verhaal te<br />laten vertellen door DD2 Media?</>}
+        ctaLabel="Neem contact op"
+        ctaHref="/contact"
+      />
 
       <Footer />
     </div>
