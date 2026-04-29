@@ -131,10 +131,11 @@ export function useVoiceInput({
   function armSilenceTimer() {
     if (silenceTimerRef.current) clearTimeout(silenceTimerRef.current)
 
+    const timeout = STT_PROVIDER === 'elevenlabs' ? 1200 : SILENCE_TIMEOUT
     silenceTimerRef.current = setTimeout(() => {
       silenceTimerRef.current = null
 
-      // Google uses batch transcription: fire-and-forget the async call
+      // ElevenLabs uses batch transcription: fire-and-forget the async call
       if (STT_PROVIDER === 'elevenlabs') {
         transcribeGoogleAudio()
         return
@@ -169,7 +170,7 @@ export function useVoiceInput({
       }
 
       onTranscript(text)
-    }, SILENCE_TIMEOUT)
+    }, timeout)
   }
 
   // ── VAD (shared across all providers) ─────────────────────────────────
@@ -235,6 +236,15 @@ export function useVoiceInput({
       if (active !== vadActiveRef.current) {
         vadActiveRef.current = active
         setVadActive(active)
+
+        // For ElevenLabs: arm the silence timer when voice STOPS —
+        // this way the full phrase is captured before sending to ElevenLabs.
+        if (STT_PROVIDER === 'elevenlabs' &&
+            !active &&
+            mediaChunksRef.current.length > 0 &&
+            !silenceTimerRef.current) {
+          armSilenceTimer()
+        }
       }
 
       if (active && !bargeInMutedRef.current) {
@@ -244,13 +254,6 @@ export function useVoiceInput({
             silenceTimerRef.current && accTranscriptRef.current.trim()) {
           clearTimeout(silenceTimerRef.current)
           silenceTimerRef.current = null
-          armSilenceTimer()
-        }
-
-        // For Google, arm the silence timer when voice is sustained (no accTranscript needed)
-        if (STT_PROVIDER === 'elevenlabs' &&
-            bargeInFrameCountRef.current >= SUSTAINED_VAD_FRAMES &&
-            !silenceTimerRef.current) {
           armSilenceTimer()
         }
 
