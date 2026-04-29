@@ -131,7 +131,7 @@ export function useVoiceInput({
   function armSilenceTimer() {
     if (silenceTimerRef.current) clearTimeout(silenceTimerRef.current)
 
-    const timeout = STT_PROVIDER === 'elevenlabs' ? 1200 : SILENCE_TIMEOUT
+    const timeout = STT_PROVIDER === 'elevenlabs' ? 2200 : SILENCE_TIMEOUT
     silenceTimerRef.current = setTimeout(() => {
       silenceTimerRef.current = null
 
@@ -237,13 +237,15 @@ export function useVoiceInput({
         vadActiveRef.current = active
         setVadActive(active)
 
-        // For ElevenLabs: arm the silence timer when voice STOPS —
-        // this way the full phrase is captured before sending to ElevenLabs.
-        if (STT_PROVIDER === 'elevenlabs' &&
-            !active &&
-            mediaChunksRef.current.length > 0 &&
-            !silenceTimerRef.current) {
-          armSilenceTimer()
+        if (STT_PROVIDER === 'elevenlabs') {
+          if (!active && mediaChunksRef.current.length > 0) {
+            // Voice stopped → start the end-of-utterance countdown
+            armSilenceTimer()
+          } else if (active && silenceTimerRef.current) {
+            // Voice resumed (hesitation) → cancel the countdown, keep listening
+            clearTimeout(silenceTimerRef.current)
+            silenceTimerRef.current = null
+          }
         }
       }
 
