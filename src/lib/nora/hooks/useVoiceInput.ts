@@ -12,7 +12,7 @@ import {
   correctSTT,
 } from '@/lib/nora/chatbot.constants'
 
-type SttProvider = 'webspeech' | 'azure' | 'google'
+type SttProvider = 'webspeech' | 'azure' | 'elevenlabs'
 
 const STT_PROVIDER: SttProvider =
   (process.env.NEXT_PUBLIC_STT_PROVIDER as SttProvider | undefined) ?? 'webspeech'
@@ -135,7 +135,7 @@ export function useVoiceInput({
       silenceTimerRef.current = null
 
       // Google uses batch transcription: fire-and-forget the async call
-      if (STT_PROVIDER === 'google') {
+      if (STT_PROVIDER === 'elevenlabs') {
         transcribeGoogleAudio()
         return
       }
@@ -248,7 +248,7 @@ export function useVoiceInput({
         }
 
         // For Google, arm the silence timer when voice is sustained (no accTranscript needed)
-        if (STT_PROVIDER === 'google' &&
+        if (STT_PROVIDER === 'elevenlabs' &&
             bargeInFrameCountRef.current >= SUSTAINED_VAD_FRAMES &&
             !silenceTimerRef.current) {
           armSilenceTimer()
@@ -468,7 +468,7 @@ export function useVoiceInput({
   // ── Unified engine dispatcher ──────────────────────────────────────────
   function startRecognitionEngine() {
     if (STT_PROVIDER === 'azure')  { startAzureEngine();     return }
-    if (STT_PROVIDER === 'google') { startGoogleEngine();    return }
+    if (STT_PROVIDER === 'elevenlabs') { startGoogleEngine();    return }
     startWebSpeechEngine()
   }
 
@@ -488,7 +488,7 @@ export function useVoiceInput({
         () => { azureRecogRef.current = null },
         () => { azureRecogRef.current = null },
       )
-    } else if (STT_PROVIDER === 'google' && mediaRecorderRef.current) {
+    } else if (STT_PROVIDER === 'elevenlabs' && mediaRecorderRef.current) {
       try { mediaRecorderRef.current.stop() } catch {}
       mediaRecorderRef.current = null
       mediaChunksRef.current   = []
@@ -509,7 +509,7 @@ export function useVoiceInput({
         () => { azureRecogRef.current = null },
         () => { azureRecogRef.current = null },
       )
-    } else if (STT_PROVIDER === 'google' && mediaRecorderRef.current) {
+    } else if (STT_PROVIDER === 'elevenlabs' && mediaRecorderRef.current) {
       try { mediaRecorderRef.current.stop() } catch {}
       mediaRecorderRef.current = null
       mediaChunksRef.current   = []
@@ -578,7 +578,7 @@ export function useVoiceInput({
     if (STT_PROVIDER === 'azure') {
       azureRecogRef.current?.stopContinuousRecognitionAsync(() => {}, () => {})
       azureRecogRef.current = null
-    } else if (STT_PROVIDER === 'google') {
+    } else if (STT_PROVIDER === 'elevenlabs') {
       try { mediaRecorderRef.current?.stop() } catch {}
       mediaRecorderRef.current = null
       stopInterimRecognition()
