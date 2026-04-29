@@ -48,9 +48,11 @@ export function useVoiceInput({
   const [vadActive, setVadActive]     = useState(false)
   const [interimText, setInterimText] = useState('')
   const [micLevel, setMicLevel]       = useState(0)
+  const [sttUnavailable, setSttUnavailable] = useState(false)
 
-  const isListeningRef    = useRef(false)
-  const vadActiveRef      = useRef(false)
+  const isListeningRef       = useRef(false)
+  const vadActiveRef         = useRef(false)
+  const consecutiveSttErrors = useRef(0)
   const audioCtxRef       = useRef<AudioContext | null>(null)
   const streamRef         = useRef<MediaStream | null>(null)
   const rmsRafRef         = useRef<number | null>(null)
@@ -63,6 +65,8 @@ export function useVoiceInput({
   const azureRecogRef     = useRef<any>(null)
   const mediaRecorderRef  = useRef<MediaRecorder | null>(null)
   const mediaChunksRef    = useRef<BlobPart[]>([])
+  // Interim-only WebSpeech instance (runs alongside ElevenLabs for visual feedback)
+  const interimRecogRef   = useRef<any>(null)
 
   function micErrorMessage(type: 'unsupported' | 'permission' | 'lost' | 'azure'): string {
     const lang = langueRef.current
@@ -294,17 +298,16 @@ export function useVoiceInput({
     recognition.onstart = () => setListening(true)
 
     recognition.onend = () => {
-      if (
-        isListeningRef.current &&
-        recognitionRef.current &&
-        !isSpeakingRef.current &&
-        !isProcessingRef.current
-      ) {
-        try { recognition.start() } catch {}
-      } else {
+      if (!isListeningRef.current) {
         setListening(false)
         setInterimText('')
+        return
       }
+      // Restart regardless of isSpeaking/isProcessing state —
+      // Chrome auto-cuts sessions every ~60s; missing a restart here
+      // silently kills the mic until page refresh.
+      if (consecutiveSttErrors.current >= 3) return // blocked — user must retry
+      try { recognition.start() } catch {}
     }
 
     recognition.onerror = (e: any) => {
@@ -315,6 +318,17 @@ export function useVoiceInput({
       ) {
         stopMic()
         onError(micErrorMessage('lost'))
+      } else if (e.error === 'network' || e.error === 'service-not-available') {
+        consecutiveSttErrors.current++
+        console.warn('[Nora STT] error:', e.error, `(${consecutiveSttErrors.current}/3)`)
+        if (consecutiveSttErrors.current >= 3) {
+          setSttUnavailable(true)
+          setListening(false)
+          setInterimText('')
+        }
+      } else {
+        // no-speech etc. — benign, reset error counter
+        consecutiveSttErrors.current = 0
       }
     }
 
@@ -392,7 +406,7 @@ export function useVoiceInput({
     }
   }
 
-  // ── Google engine (MediaRecorder → /api/transcribe) ───────────────────
+  // ── Google engine (MediaRecorder → /api/transcribe via ElevenLabs) ───────
   function startGoogleEngine() {
     if (!streamRef.current) return
 
@@ -409,6 +423,46 @@ export function useVoiceInput({
     }
     mr.start(100)
     setListening(true)
+
+    // Run WebSpeech in parallel for interim text display only —
+    // its results are never used for actual transcription (ElevenLabs handles that).
+    startInterimOnlyRecognition()
+  }
+
+  // ── Interim-only WebSpeech (visual feedback alongside ElevenLabs) ─────────
+  function startInterimOnlyRecognition() {
+    const SR = typeof window !== 'undefined'
+      ? ((window as any).SpeechRecognition || (window as any).webkitSpeechRecognition)
+      : null
+    if (!SR) return
+
+    const recog              = new SR()
+    recog.lang               = LANG_SPEECH[langueRef.current]
+    recog.continuous         = true
+    recog.interimResults     = true
+    recog.maxAlternatives    = 1
+    interimRecogRef.current  = recog
+
+    recog.onresult = (event: any) => {
+      if (isSpeakingRef.current) return
+      let interim = ''
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        if (!event.results[i].isFinal) interim += event.results[i][0].transcript
+      }
+      if (interim) setInterimText(interim)
+    }
+
+    recog.onend = () => {
+      // Restart only if still recording — errors are silently tolerated
+      if (isListeningRef.current && mediaRecorderRef.current) {
+        try { recog.start() } catch {}
+      }
+    }
+
+    // All errors are silently ignored — ElevenLabs is the source of truth
+    recog.onerror = () => {}
+
+    try { recog.start() } catch {}
   }
 
   // ── Unified engine dispatcher ──────────────────────────────────────────
@@ -419,6 +473,15 @@ export function useVoiceInput({
   }
 
   // ── Pause / resume (called while Camille speaks) ───────────────────────
+  function stopInterimRecognition() {
+    if (interimRecogRef.current) {
+      interimRecogRef.current.onend = null
+      interimRecogRef.current.onerror = null
+      try { interimRecogRef.current.stop() } catch {}
+      interimRecogRef.current = null
+    }
+  }
+
   function pauseRecognition() {
     if (STT_PROVIDER === 'azure' && azureRecogRef.current) {
       azureRecogRef.current.stopContinuousRecognitionAsync(
@@ -429,6 +492,7 @@ export function useVoiceInput({
       try { mediaRecorderRef.current.stop() } catch {}
       mediaRecorderRef.current = null
       mediaChunksRef.current   = []
+      stopInterimRecognition()
     } else if (recognitionRef.current) {
       recognitionRef.current.onend = null
       try { recognitionRef.current.stop() } catch {}
@@ -449,6 +513,7 @@ export function useVoiceInput({
       try { mediaRecorderRef.current.stop() } catch {}
       mediaRecorderRef.current = null
       mediaChunksRef.current   = []
+      stopInterimRecognition()
     } else if (recognitionRef.current) {
       recognitionRef.current.onend = null
       try { recognitionRef.current.stop() } catch {}
@@ -456,6 +521,8 @@ export function useVoiceInput({
     }
     stopRmsAnalysis()
     clearAccumulatedSpeech()
+    consecutiveSttErrors.current = 0
+    setSttUnavailable(false)
     userMicOnRef.current = false
     setListening(false)
     setInterimText('')
@@ -514,6 +581,7 @@ export function useVoiceInput({
     } else if (STT_PROVIDER === 'google') {
       try { mediaRecorderRef.current?.stop() } catch {}
       mediaRecorderRef.current = null
+      stopInterimRecognition()
     } else {
       recognitionRef.current?.abort()
     }
@@ -527,6 +595,7 @@ export function useVoiceInput({
     vadActive,
     micLevel,
     interimText,
+    sttUnavailable,
     userMicOnRef,
     handleMic,
     stopMic,

@@ -173,7 +173,7 @@ function NoraChatPanel({ onClose }: { onClose: () => void }) {
     setChatInput('')
   }
 
-  const { isListening, vadActive, micLevel, interimText } = voiceInput
+  const { isListening, vadActive, micLevel, interimText, sttUnavailable } = voiceInput
   const { isSpeaking }                          = audioPlayer
   const { messages, isPending }                 = chatSession
   const { typingDisplayed, isTyping }           = typewriter
@@ -331,6 +331,23 @@ function NoraChatPanel({ onClose }: { onClose: () => void }) {
         </div>
       )}
 
+      {/* STT unavailable warning */}
+      {sttUnavailable && mode === 'vocal' && (
+        <div className="mx-4 mb-2 flex items-center gap-2 rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 flex-shrink-0">
+          <span className="text-amber-400 text-[11px] flex-1">
+            {langue === 'nl'
+              ? 'Spraakdienst tijdelijk niet beschikbaar. Probeer opnieuw.'
+              : 'Voice service temporarily unavailable. Please retry.'}
+          </span>
+          <button
+            onClick={voiceInput.handleMic}
+            className="text-[10px] font-bold uppercase tracking-wide text-amber-400 hover:text-amber-300 border border-amber-400/40 rounded px-2 py-0.5 transition-colors"
+          >
+            {langue === 'nl' ? 'Opnieuw' : 'Retry'}
+          </button>
+        </div>
+      )}
+
       {/* Input bar */}
       <div className="border-t border-[#c9a84c]/15 px-4 py-3 flex items-center gap-2 flex-shrink-0 bg-[#0a0a0a]">
         <p className="text-[9px] tracking-[0.12em] uppercase text-[#c9a84c]/70 font-medium flex-shrink-0 hidden sm:block">{status}</p>
@@ -359,19 +376,15 @@ function NoraChatPanel({ onClose }: { onClose: () => void }) {
               onClick={voiceInput.handleMic}
               disabled={isPending}
               className={`inline-flex items-center gap-2 text-[11px] font-semibold tracking-wide uppercase px-4 py-2 rounded-full transition-all disabled:opacity-40 ${
-                isSpeaking
-                  ? 'bg-white/15 text-white border border-white/30 hover:bg-white/25'
-                  : isListening
-                    ? vadActive
-                      ? 'bg-[#c9a84c] text-[#080808] ring-2 ring-[#c9a84c]/30 scale-105'
-                      : 'bg-[#c9a84c] text-[#080808]'
-                    : 'bg-[#c9a84c] text-[#080808] hover:bg-[#d4b055]'
+                isListening
+                  ? 'bg-[#c9a84c] text-[#080808]'
+                  : 'bg-[#c9a84c] text-[#080808] hover:bg-[#d4b055]'
               }`}
             >
-              {isSpeaking ? <StopIcon size={12} /> : <MicIcon size={12} />}
+              <MicIcon size={12} />
               {langue === 'nl'
-                ? (isSpeaking ? 'Stop' : isListening ? (vadActive ? 'Luistert...' : 'Stop') : 'Spreek')
-                : (isSpeaking ? 'Stop' : isListening ? (vadActive ? 'Listening...' : 'Stop') : 'Speak')
+                ? (isListening ? 'Luistert...' : 'Spreek')
+                : (isListening ? 'Listening...' : 'Speak')
               }
             </button>
           </div>
