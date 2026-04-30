@@ -250,10 +250,51 @@ function NoraChatPanel({ onClose }: { onClose: () => void }) {
         style={{ scrollbarWidth: 'thin', scrollbarColor: 'rgba(201,168,76,0.2) transparent' }}
       >
         {messages.map((msg, i) => {
-          const isLastBot   = msg.role === 'bot' && i === messages.length - 1
-          const displayText = isLastBot && isTyping ? typingDisplayed : msg.text
+          if (msg.role === 'user') {
+            return (
+              <div key={i} className="flex gap-2 items-start justify-end">
+                <div className="max-w-[80%] bg-[#c9a84c]/80 px-3.5 py-2.5 text-[13px] text-[#080808] font-medium leading-relaxed rounded-t-xl rounded-bl-xl">
+                  {msg.text}
+                </div>
+                <div className="w-6 h-6 rounded-full bg-white/20 flex-shrink-0 flex items-center justify-center mt-0.5">
+                  <UserIcon size={10} />
+                </div>
+              </div>
+            )
+          }
 
-          return msg.role === 'bot' ? (
+          const isLastBot   = i === messages.length - 1
+          const isCardMsg   = 'card' in msg && msg.card
+
+          if (isCardMsg) {
+            return (
+              <div key={i} className="flex gap-2.5 items-end">
+                <div className="w-6 h-6 rounded-full bg-[#c9a84c] flex-shrink-0 flex items-center justify-center">
+                  <span className="text-[#080808] font-bold text-[9px]" style={{ fontFamily: 'var(--font-display)' }}>N</span>
+                </div>
+                <a
+                  href={msg.card.pagina}
+                  className="block max-w-[80%] border border-[#c9a84c]/50 bg-[#151007] rounded-t-xl rounded-br-xl px-4 py-3 hover:border-[#c9a84c] hover:bg-[#1e1a08] transition-all group cursor-pointer no-underline"
+                >
+                  <p className="text-[9px] uppercase tracking-[0.14em] text-[#c9a84c]/55 font-medium">
+                    {langue === 'nl' ? 'Aanbevolen pagina' : 'Recommended page'}
+                  </p>
+                  <p className="text-[#f3df9c] font-semibold text-[13px] mt-1 leading-tight">
+                    {msg.card.titel}
+                  </p>
+                  <p className="text-white/45 text-[11px] mt-1.5 leading-snug font-light">
+                    {msg.card.volgende_stap}
+                  </p>
+                  <p className="text-[#c9a84c] text-[11px] mt-2 font-medium group-hover:underline">
+                    → {msg.card.pagina}
+                  </p>
+                </a>
+              </div>
+            )
+          }
+
+          const displayText = isLastBot && isTyping ? typingDisplayed : msg.text
+          return (
             <div key={i} className="flex gap-2.5 items-end">
               <div className="w-6 h-6 rounded-full bg-[#c9a84c] flex-shrink-0 flex items-center justify-center">
                 <span className="text-[#080808] font-bold text-[9px]" style={{ fontFamily: 'var(--font-display)' }}>N</span>
@@ -263,15 +304,6 @@ function NoraChatPanel({ onClose }: { onClose: () => void }) {
                 {isLastBot && isTyping && (
                   <span className="inline-block w-[2px] h-[1em] bg-[#c9a84c]/70 ml-[2px] align-middle animate-pulse" />
                 )}
-              </div>
-            </div>
-          ) : (
-            <div key={i} className="flex gap-2 items-start justify-end">
-              <div className="max-w-[80%] bg-[#c9a84c]/80 px-3.5 py-2.5 text-[13px] text-[#080808] font-medium leading-relaxed rounded-t-xl rounded-bl-xl">
-                {msg.text}
-              </div>
-              <div className="w-6 h-6 rounded-full bg-white/20 flex-shrink-0 flex items-center justify-center mt-0.5">
-                <UserIcon size={10} />
               </div>
             </div>
           )

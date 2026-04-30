@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import type { Message, Language } from '@/lib/nora/types'
+import type { Message, Language, NavCard } from '@/lib/nora/types'
 import { WELCOME, FALLBACK_REPLY, MAX_HISTORY, MEMORY_HISTORY_LIMIT, type Turn } from '@/lib/nora/chatbot.constants'
 
 const RE_ACCENTS   = /[̀-ͯ]/g
@@ -174,6 +174,7 @@ export function useChatSession({
       let botAdded    = false
       let isStatusMsg = false
       let finished    = false
+      let cardAdded   = false
 
       outer: while (true) {
         const { done, value } = await reader.read()
@@ -186,10 +187,29 @@ export function useChatSession({
         for (const chunk of chunks) {
           const line = chunk.trim()
           if (!line.startsWith('data: ')) continue
-          let event: { t: string; c?: string; message?: string }
+          let event: { t: string; c?: string; message?: string; pagina?: string; titel?: string; volgende_stap?: string }
           try { event = JSON.parse(line.slice(6)) } catch { continue }
 
-          if (event.t === 'status' && event.c) {
+          if (event.t === 'card' && event.pagina && event.titel && event.volgende_stap && !cardAdded) {
+            const card: NavCard = { pagina: event.pagina, titel: event.titel, volgende_stap: event.volgende_stap }
+            if (isStatusMsg) {
+              // Replace the interim status bubble with the card.
+              setMessages(prev => {
+                const updated = [...prev]
+                for (let i = updated.length - 1; i >= 0; i--) {
+                  if (updated[i].role === 'bot') { updated[i] = { role: 'bot', card, text: '' }; break }
+                }
+                return updated
+              })
+              isStatusMsg = false
+            } else {
+              setMessages(prev => [...prev, { role: 'bot', card, text: '' }])
+              setIsPending(false)
+            }
+            cardAdded = true
+            botAdded  = true
+
+          } else if (event.t === 'status' && event.c) {
             // Tool call in progress — show interim status message.
             if (!botAdded) {
               setMessages(prev => [...prev, { role: 'bot', text: event.c! }])
@@ -200,17 +220,18 @@ export function useChatSession({
 
           } else if (event.t === 'tok' && event.c) {
             if (isStatusMsg) {
-              // First real token replaces the status message entirely.
               accumulated = event.c
               isStatusMsg = false
             } else {
               accumulated += event.c
             }
             if (!botAdded) {
-              // First token: replace pending indicator with real bot bubble.
               setMessages(prev => [...prev, { role: 'bot', text: accumulated }])
               setIsPending(false)
               botAdded = true
+            } else if (cardAdded && accumulated === event.c) {
+              // First token after card — open a new text bubble instead of overwriting the card.
+              setMessages(prev => [...prev, { role: 'bot', text: accumulated }])
             } else {
               updateLastBotMessage(accumulated)
             }

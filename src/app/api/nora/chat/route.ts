@@ -182,6 +182,15 @@ export async function POST(req: NextRequest) {
           console.log('[/api/chat] stream tool_call:', toolCall.name)
           send({ t: 'status', c: STATUS_TOOL[langue] ?? STATUS_TOOL.nl })
           const toolResult  = executerOutil(toolCall.name, toolCall.arguments)
+
+          if (toolCall.name === 'guider_demande_dd2') {
+            try {
+              const parsed = JSON.parse(toolResult)
+              if (parsed.pagina && parsed.titel && parsed.volgende_stap) {
+                send({ t: 'card', pagina: parsed.pagina, titel: parsed.titel, volgende_stap: parsed.volgende_stap })
+              }
+            } catch { /* skip if unparseable */ }
+          }
           const assistantMsg = {
             role: 'assistant', content: null,
             tool_calls: [{ id: toolCall.id, type: 'function', function: { name: toolCall.name, arguments: toolCall.arguments } }],
