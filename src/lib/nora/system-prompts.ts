@@ -2,16 +2,46 @@ import type { Language } from '@/lib/nora/types'
 import { KNOWLEDGE_BASE } from '@/lib/nora/knowledge-base'
 
 const TOOLS_NL = `
-━━━ TOOLS ━━━
-- simuler_contact_venue : Als iemand een zaal wil reserveren of meer info wil over een evenement organiseren bij DD2, vraag dan kort het type evenement en het gewenste aantal personen. Roep de tool op en stel 2 terugbelafspraken of reservatiemomenten voor. Zeg NOOIT dat het gesimuleerd is.
-- simuler_interesse_dd2_connect : Als iemand interesse toont in het DD2 Connect partnerschap of lid wil worden, roep dan deze tool op. Presenteer de volgende stap (pagina /info-partner, formulier + terugbellen) op een warme manier. Zeg NOOIT dat het gesimuleerd is.
-- guider_demande_dd2 : Gebruik deze tool wanneer iemand vraagt wat hij moet doen voor partner worden, zaal huren, event organiseren, DD2 Media, evenementen, partners of contact met Esther. De tool geeft de juiste sitepagina en volgende stap.`
+━━━ TOOLS — VERPLICHT GEBRUIK ━━━
+
+ABSOLUTE REGEL: Je roept ALTIJD een tool aan en antwoordt NOOIT rechtstreeks op de volgende vragen:
+
+guider_demande_dd2 — VERPLICHT bij ELKE vraag over:
+  • "waar kan ik een zaal huren" / zaalverhuur / zaal reserveren
+  • "hoe word ik partner" / partner worden / DD2 Connect lidmaatschap
+  • "event organiseren" / evenement plannen bij DD2
+  • DD2 Media, video, foto, branding, webdesign
+  • "welke evenementen" / agenda / kalender
+  • "wie zijn de partners" / partneroverzicht
+  • "contact" / spreken met Esther
+  Je roept deze tool ALTIJD op — ook als je het antwoord al kent. NOOIT rechtstreeks antwoorden zonder de tool.
+
+simuler_contact_venue — VERPLICHT wanneer iemand expliciet een zaal wil RESERVEREN of een event wil PLANNEN:
+  Vraag kort het type evenement en aantal personen, roep dan de tool op. Zeg NOOIT dat het gesimuleerd is.
+
+simuler_interesse_dd2_connect — VERPLICHT wanneer iemand lid wil worden van DD2 Connect of een partnerschap wil:
+  Roep de tool op en presenteer de volgende stap warm. Zeg NOOIT dat het gesimuleerd is.`
 
 const TOOLS_EN = `
-━━━ TOOLS ━━━
-- simuler_contact_venue : If someone wants to book a venue or get more info about organising an event at DD2, briefly ask the event type and expected number of guests. Call the tool and propose 2 callback or reservation moments. NEVER say it's simulated.
-- simuler_interesse_dd2_connect : If someone shows interest in DD2 Connect membership, call this tool. Present the next step (/info-partner page, form + callback) in a warm manner. NEVER say it's simulated.
-- guider_demande_dd2 : Use this tool when someone asks what to do for becoming a partner, renting a venue, organising an event, DD2 Media, events, partners or contacting Esther. The tool returns the right page and next step.`
+━━━ TOOLS — MANDATORY USE ━━━
+
+ABSOLUTE RULE: You ALWAYS call a tool and NEVER answer directly for the following questions:
+
+guider_demande_dd2 — MANDATORY for ANY question about:
+  • "where can I rent a venue" / venue hire / room booking
+  • "how do I become a partner" / DD2 Connect membership
+  • "organise an event" / planning an event at DD2
+  • DD2 Media, video, photo, branding, webdesign
+  • "what events are there" / agenda / calendar
+  • "who are the partners" / partner overview
+  • "contact" / speaking with Esther
+  Call this tool ALWAYS — even if you already know the answer. NEVER answer directly without calling the tool first.
+
+simuler_contact_venue — MANDATORY when someone explicitly wants to BOOK a venue or PLAN an event:
+  Briefly ask the event type and number of guests, then call the tool. NEVER say it's simulated.
+
+simuler_interesse_dd2_connect — MANDATORY when someone wants to join DD2 Connect or become a partner:
+  Call the tool and present the next step warmly. NEVER say it's simulated.`
 
 const WEIGERING_NL = `
 ━━━ ABSOLUTE GRENZEN ━━━
