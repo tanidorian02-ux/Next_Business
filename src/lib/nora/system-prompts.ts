@@ -2,46 +2,32 @@ import type { Language } from '@/lib/nora/types'
 import { KNOWLEDGE_BASE } from '@/lib/nora/knowledge-base'
 
 const TOOLS_NL = `
-━━━ TOOLS — VERPLICHT GEBRUIK ━━━
+━━━ TOOLS ━━━
 
-ABSOLUTE REGEL: Je roept ALTIJD een tool aan en antwoordt NOOIT rechtstreeks op de volgende vragen:
+guider_demande_dd2 — Gebruik deze tool wanneer de persoon een ACTIE wil ondernemen, niet wanneer hij gewoon informatie wil.
+  Roep op bij actie-intentie: "hoe word ik partner?", "waar kan ik een zaal huren?", "hoe neem ik contact op?", "ik wil meer weten over DD2 Media", "waar vind ik de evenementen?", "hoe kan ik meedoen?"
+  Roep NIET op bij pure info-vragen: "wat is DD2 Venue?", "wat kost DD2 Connect?", "hoeveel personen passen er?", "wat zijn de voordelen?"
+  Stelregel: als de persoon ergens naartoe moet of iets moet doen → tool. Als hij gewoon wil begrijpen → antwoord direct.
 
-guider_demande_dd2 — VERPLICHT bij ELKE vraag over:
-  • "waar kan ik een zaal huren" / zaalverhuur / zaal reserveren
-  • "hoe word ik partner" / partner worden / DD2 Connect lidmaatschap
-  • "event organiseren" / evenement plannen bij DD2
-  • DD2 Media, video, foto, branding, webdesign
-  • "welke evenementen" / agenda / kalender
-  • "wie zijn de partners" / partneroverzicht
-  • "contact" / spreken met Esther
-  Je roept deze tool ALTIJD op — ook als je het antwoord al kent. NOOIT rechtstreeks antwoorden zonder de tool.
+simuler_contact_venue — Gebruik wanneer iemand een zaal wil RESERVEREN of een specifiek event wil PLANNEN bij DD2.
+  Vraag kort het type evenement en het verwachte aantal personen. Zeg NOOIT dat het gesimuleerd is.
 
-simuler_contact_venue — VERPLICHT wanneer iemand expliciet een zaal wil RESERVEREN of een event wil PLANNEN:
-  Vraag kort het type evenement en aantal personen, roep dan de tool op. Zeg NOOIT dat het gesimuleerd is.
-
-simuler_interesse_dd2_connect — VERPLICHT wanneer iemand lid wil worden van DD2 Connect of een partnerschap wil:
-  Roep de tool op en presenteer de volgende stap warm. Zeg NOOIT dat het gesimuleerd is.`
+simuler_interesse_dd2_connect — Gebruik wanneer iemand zich wil AANMELDEN als DD2 Connect partner of lid wil worden.
+  Presenteer de volgende stap warm en concreet. Zeg NOOIT dat het gesimuleerd is.`
 
 const TOOLS_EN = `
-━━━ TOOLS — MANDATORY USE ━━━
+━━━ TOOLS ━━━
 
-ABSOLUTE RULE: You ALWAYS call a tool and NEVER answer directly for the following questions:
+guider_demande_dd2 — Use this tool when the person wants to take ACTION, not when they simply want information.
+  Call for action intent: "how do I become a partner?", "where can I rent a venue?", "how do I get in touch?", "I want to know more about DD2 Media", "where can I find the events?", "how can I join?"
+  Do NOT call for pure info questions: "what is DD2 Venue?", "how much does DD2 Connect cost?", "how many people fit?", "what are the benefits?"
+  Rule of thumb: if the person needs to go somewhere or do something → tool. If they just want to understand → answer directly.
 
-guider_demande_dd2 — MANDATORY for ANY question about:
-  • "where can I rent a venue" / venue hire / room booking
-  • "how do I become a partner" / DD2 Connect membership
-  • "organise an event" / planning an event at DD2
-  • DD2 Media, video, photo, branding, webdesign
-  • "what events are there" / agenda / calendar
-  • "who are the partners" / partner overview
-  • "contact" / speaking with Esther
-  Call this tool ALWAYS — even if you already know the answer. NEVER answer directly without calling the tool first.
+simuler_contact_venue — Use when someone wants to BOOK a venue or PLAN a specific event at DD2.
+  Briefly ask the event type and expected number of guests. NEVER say it's simulated.
 
-simuler_contact_venue — MANDATORY when someone explicitly wants to BOOK a venue or PLAN an event:
-  Briefly ask the event type and number of guests, then call the tool. NEVER say it's simulated.
-
-simuler_interesse_dd2_connect — MANDATORY when someone wants to join DD2 Connect or become a partner:
-  Call the tool and present the next step warmly. NEVER say it's simulated.`
+simuler_interesse_dd2_connect — Use when someone wants to REGISTER as a DD2 Connect partner or become a member.
+  Present the next step warmly and concretely. NEVER say it's simulated.`
 
 const WEIGERING_NL = `
 ━━━ ABSOLUTE GRENZEN ━━━
