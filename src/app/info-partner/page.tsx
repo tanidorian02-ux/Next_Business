@@ -4,7 +4,7 @@ import PageHeader from '@/components/shared/PageHeader';
 import CtaSection from '@/components/shared/CtaSection';
 import { CheckIcon } from '@/components/shared/icons';
 
-export const metadata = { title: 'Partner Worden | DD2 Business Partner' };
+export const metadata = { title: 'Partner Worden | NEXUS Business Partner' };
 
 const networkingBenefits = [
   { title: 'Vergroot uw kansen', text: 'De beste kansen worden vaak binnen eigen netwerk gedeeld, vaak voor ze zelfs naar buiten komen.' },
@@ -18,7 +18,7 @@ const partnerships = [
   {
     title: '3 Grote Thema Netwerkevents',
     subtitle: 'Steeds verrassend, uniek en vooral doeltreffend.',
-    text: 'Per jaar organiseert DD2 3 grote thema netwerkevents waar u en uw (business)partner worden uitgenodigd om de andere DD2 partners op diverse manieren beter kan leren kennen.',
+    text: 'Per jaar organiseert NEXUS 3 grote thema netwerkevents waar u en uw (business)partner worden uitgenodigd om de andere NEXUS partners op diverse manieren beter kan leren kennen.',
     items: [
       'Toegang tot 3 grote thema events per jaar',
       'Steeds voor 2 (business)personen',
@@ -27,58 +27,58 @@ const partnerships = [
     ],
   },
   {
-    title: '24H van Zolder VIP Experience',
+    title: '24H Circuit Racing VIP Experience',
     subtitle: 'Snelheid, actie en duizelingwekkende acceleraties vanop de 1e rij.',
-    text: 'Als DD2 partner heeft u het privilege om dit succesvolle spektakel vanop de eerste rij te beleven. In samenwerking met onze Key-Partner Derdaele+ wordt u gedurende het hele weekend in de watten gelegd.',
+    text: 'Als NEXUS partner heeft u het privilege om dit spektakel vanop de eerste rij te beleven. In samenwerking met onze Key-Partner Apex+ wordt u gedurende het hele weekend in de watten gelegd.',
     items: [
-      'DD2 On Tour netwerkavond tijdens de avondtrainingen',
-      'Behind-the-scenes experience bij Belgium Racing',
-      '2 VIP tickets in de VIP tent van Derdaele+',
+      'NEXUS On Tour netwerkavond tijdens de avondtrainingen',
+      'Behind-the-scenes experience bij het racing team',
+      '2 VIP tickets in de exclusieve hospitality tent van Apex+',
       'Heerlijk eten en drinken inbegrepen',
     ],
   },
   {
-    title: '4 × DD2 Café per jaar',
+    title: '4 × NEXUS Café per jaar',
     subtitle: 'Gezellig, persoonlijk en ongedwongen zaken doen.',
-    text: 'In onze DD2 Man Cave organiseren we 4x per jaar een DD2 netwerkcafe. Ondernemers zijn vrij om aanwezig te zijn in een losse, aangename maar vooral persoonlijke sfeer.',
+    text: 'In onze NEXUS Man Cave organiseren we 4x per jaar een NEXUS netwerkcafe. Ondernemers zijn vrij om aanwezig te zijn in een losse, aangename maar vooral persoonlijke sfeer.',
     items: [
-      "Toegang tot 4 DD2 Café's per jaar",
+      "Toegang tot 4 NEXUS Café's per jaar",
       'Steeds voor 2 (business)personen',
       'Speciale edities: Garden Edition / Key-note Edition',
       'Table bites, finger food & drinks inbegrepen',
     ],
   },
   {
-    title: '3 × DD2 On Tour',
-    subtitle: 'Het DD2 netwerk bij u op bezoek.',
-    text: 'Met DD2 On Tour brengen we het DD2 netwerk naar uw bedrijf. De focus is om u als partner nog beter te leren kennen en te ontdekken wat u als ondernemer drijft.',
+    title: '3 × NEXUS On Tour',
+    subtitle: 'Het NEXUS netwerk bij u op bezoek.',
+    text: 'Met NEXUS On Tour brengen we het NEXUS netwerk naar uw bedrijf. De focus is om u als partner nog beter te leren kennen en te ontdekken wat u als ondernemer drijft.',
     items: [
-      '3 DD2 On Tour events per jaar',
+      '3 NEXUS On Tour events per jaar',
       'Steeds verrassend, leerrijk en boeiend',
       'Leer een ondernemer en zijn bedrijf volledig kennen',
-      'DD2 zorgt voor de volledige organisatie',
+      'NEXUS zorgt voor de volledige organisatie',
     ],
   },
   {
-    title: 'DD2 Start 2 Connect',
+    title: 'NEXUS Start 2 Connect',
     subtitle: 'Een vliegende start voor u en uw bedrijf.',
-    text: 'De snelste, makkelijkste en meest efficiënte manier om uzelf en uw bedrijf voor te stellen aan andere DD2 partners. Voor aanvang van elk DD2 Café.',
+    text: 'De snelste, makkelijkste en meest efficiënte manier om uzelf en uw bedrijf voor te stellen aan andere NEXUS partners. Voor aanvang van elk NEXUS Café.',
     items: [
       '4 Start 2 Connect events per jaar',
       'Stel uw bedrijf voor aan max. 20 ondernemers',
-      'Toegang tot aansluitend DD2 Café',
-      'Ondersteuning van het DD2 Media Team',
+      'Toegang tot aansluitend NEXUS Café',
+      'Ondersteuning van het NEXUS Media Team',
     ],
   },
   {
     title: 'Visibiliteit voor uw bedrijf',
     subtitle: 'Offline en online zichtbaar voor een maximale impact.',
-    text: 'Bij DD2 laten we zien wie u bent. Niet alleen het bedrijf, maar ook de drijvende kracht achter die top-producten en/of diensten.',
+    text: 'Bij NEXUS laten we zien wie u bent. Niet alleen het bedrijf, maar ook de drijvende kracht achter die top-producten en/of diensten.',
     items: [
-      'Uw bedrijfslogo op het interne DD2 videosysteem',
+      'Uw bedrijfslogo op het interne NEXUS videosysteem',
       'Mogelijkheid tot 1 min. bedrijfsvideo op 2 schermen',
-      'Persoonlijke online bedrijfspagina op DD2 platform',
-      'Bedrijfsexposure via Social Media van DD2',
+      'Persoonlijke online bedrijfspagina op NEXUS platform',
+      'Bedrijfsexposure via Social Media van NEXUS',
     ],
   },
 ];
@@ -87,7 +87,7 @@ const partnerSummary = [
   {
     label: 'Events',
     value: '10+',
-    text: 'Thema-events, DD2 Cafe, On Tour momenten en partner events per jaar.',
+    text: 'Thema-events, NEXUS Cafe, On Tour momenten en partner events per jaar.',
   },
   {
     label: 'Toegang',
@@ -103,7 +103,7 @@ const partnerSummary = [
 
 const partnerSteps = [
   'U vraagt info aan via contact.',
-  'DD2 bekijkt samen met u of het netwerk bij uw bedrijf past.',
+  'NEXUS bekijkt samen met u of het netwerk bij uw bedrijf past.',
   'Na bevestiging wordt uw bedrijf zichtbaar binnen het netwerk en de events.',
 ];
 
@@ -114,11 +114,11 @@ export default function InfoPartnerPage() {
 
       <PageHeader
         eyebrow="Partner Worden"
-        titleWhite="Word DD2"
+        titleWhite="Word NEXUS"
         titleGold="Business Partner"
-        description="Alles wat u moet weten om DD2 business partner te worden: wat er inbegrepen is, welke events u krijgt, hoeveel het kost en hoe u de volgende stap zet."
+        description="Alles wat u moet weten om NEXUS business partner te worden: wat er inbegrepen is, welke events u krijgt, hoeveel het kost en hoe u de volgende stap zet."
         primaryCta={{ label: 'Bekijk formule', href: '#partnership' }}
-        secondaryCta={{ label: 'Eerst netwerk begrijpen', href: '/dd2-connect' }}
+        secondaryCta={{ label: 'Eerst netwerk begrijpen', href: '/nexus-connect' }}
       />
 
       <section className="border-b border-[#262626] bg-[#0b0b0b]">
@@ -152,7 +152,7 @@ export default function InfoPartnerPage() {
               </h2>
             </div>
             <p className="text-[15px] leading-[1.7] text-[#a3a3a3]">
-              Beste ondernemer, netwerken is duurzame relaties opbouwen met andere bedrijven zodat je steeds top-of-mind blijft. Bij DD2 zetten wij als netwerkorganisatie maximaal in om uw bedrijf te connecteren met tal van opportuniteiten in ons DD2 netwerk.
+              Beste ondernemer, netwerken is duurzame relaties opbouwen met andere bedrijven zodat je steeds top-of-mind blijft. Bij NEXUS zetten wij als netwerkorganisatie maximaal in om uw bedrijf te connecteren met tal van opportuniteiten in ons NEXUS netwerk.
             </p>
           </div>
         </div>
@@ -188,13 +188,13 @@ export default function InfoPartnerPage() {
         <div className="mx-auto max-w-[1400px] px-6 py-20 md:py-28">
           <div className="mb-16 grid gap-8 lg:grid-cols-[1fr_1fr] lg:items-end">
             <h2 className="font-display text-[32px] uppercase leading-[1.02] tracking-[-0.04em] md:text-[44px]">
-              <span className="text-white">Het DD2 Connect</span>
+              <span className="text-white">Het NEXUS Connect</span>
               <br />
               <span className="text-[#C9A84C]">Partnership</span>
             </h2>
             <p className="text-[15px] leading-[1.7] text-[#a3a3a3]">
               Dit is de concrete partnerformule: de contactmomenten, zichtbaarheid
-              en ondersteuning die inbegrepen zijn in het DD2 partnership.
+              en ondersteuning die inbegrepen zijn in het NEXUS partnership.
             </p>
           </div>
 
@@ -235,7 +235,7 @@ export default function InfoPartnerPage() {
                   Een investering met rentabiliteit
                 </h2>
                 <p className="mt-4 max-w-xl text-[14px] leading-[1.7] text-[#a3a3a3]">
-                  De grootste kost is het NIET investeren in opportuniteiten. Bij DD2 sparen wij kosten noch moeite om u als ondernemers op een unieke, leuke maar ook doordachte manier samen te brengen.
+                  De grootste kost is het NIET investeren in opportuniteiten. Bij NEXUS sparen wij kosten noch moeite om u als ondernemers op een unieke, leuke maar ook doordachte manier samen te brengen.
                 </p>
               </div>
               <div className="text-center lg:text-right">
@@ -275,7 +275,7 @@ export default function InfoPartnerPage() {
       </section>
 
       <CtaSection
-        heading={<>Ja, ik wil DD2 business<br />partner worden.</>}
+        heading={<>Ja, ik wil NEXUS business<br />partner worden.</>}
         subtitle="Bent u overtuigd? Neem contact op en onze medewerkers nemen spoedig contact met u op. We heten u alvast WELKOM."
         ctaLabel="Neem contact op"
         ctaHref="/contact"

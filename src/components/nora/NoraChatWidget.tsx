@@ -195,7 +195,7 @@ function NoraChatPanel({ onClose }: { onClose: () => void }) {
           </div>
           <div>
             <p className="text-white font-semibold text-sm leading-tight" style={{ fontFamily: 'var(--font-display)' }}>Nora</p>
-            <p className="text-[#c9a84c]/70 text-[10px] leading-tight">DD2 Business Group</p>
+            <p className="text-[#c9a84c]/70 text-[10px] leading-tight">NEXUS Business Group</p>
           </div>
         </div>
 
@@ -518,7 +518,7 @@ export default function NoraChatWidget() {
             <span className="text-white/90 text-[12px] font-medium whitespace-nowrap" style={{ fontFamily: 'var(--font-display)', letterSpacing: '0.02em' }}>
               Stel een vraag aan <span className="text-[#c9a84c]">Nora</span>
             </span>
-            <span className="text-white/35 text-[10px] whitespace-nowrap">uw digitale DD2-assistent</span>
+            <span className="text-white/35 text-[10px] whitespace-nowrap">uw digitale NEXUS-assistent</span>
           </div>
 
           {/* CTA */}

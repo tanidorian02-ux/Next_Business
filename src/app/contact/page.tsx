@@ -2,7 +2,7 @@ import Navbar from '@/components/shared/Navbar';
 import Footer from '@/components/shared/Footer';
 import { ArrowIcon } from '@/components/shared/icons';
 
-export const metadata = { title: 'DD2 Contact | Neem Contact Op' };
+export const metadata = { title: 'NEXUS Contact | Neem Contact Op' };
 
 export default function ContactPage() {
   return (
@@ -33,7 +33,7 @@ export default function ContactPage() {
               <div className="border border-[#262626] bg-[#0d0d0d] p-6 md:p-8">
                 <p className="text-[10px] uppercase tracking-[0.22em] text-[#C9A84C]">Adres</p>
                 <div className="mt-4 space-y-1 text-[14px] leading-[1.7] text-[#a3a3a3]">
-                  <p className="text-white">DD2</p>
+                  <p className="text-white">NEXUS</p>
                   <p>Gerard Mercatorstraat 10</p>
                   <p>3920 Lommel</p>
                 </div>
@@ -48,12 +48,12 @@ export default function ContactPage() {
                     </svg>
                     +32 496 73 21 95
                   </a>
-                  <a href="mailto:esther@dd2.be" className="flex items-center gap-3 transition-colors duration-300 hover:text-[#C9A84C]">
+                  <a href="mailto:contact@nexus-partners.be" className="flex items-center gap-3 transition-colors duration-300 hover:text-[#C9A84C]">
                     <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 fill-none stroke-current stroke-[1.8]">
                       <rect x="3" y="5" width="18" height="14" />
                       <path d="m4 7 8 6 8-6" />
                     </svg>
-                    esther@dd2.be
+                    contact@nexus-partners.be
                   </a>
                   <p className="flex items-center gap-3">
                     <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 fill-none stroke-current stroke-[1.8]">
@@ -69,9 +69,9 @@ export default function ContactPage() {
                 <p className="text-[10px] uppercase tracking-[0.22em] text-[#C9A84C]">Volg ons online</p>
                 <div className="mt-4 flex items-center gap-3">
                   {[
-                    { href: 'https://www.facebook.com/DD2businessgroup', label: 'Facebook', path: 'M14 8h2V4h-2c-2.2 0-4 1.8-4 4v2H7v4h3v6h4v-6h3l1-4h-4V8z' },
-                    { href: 'https://www.instagram.com/dd2_business_group_lommel/', label: 'Instagram', path: 'M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5A5.5 5.5 0 1 1 6.5 13 5.5 5.5 0 0 1 12 7.5zm0 2A3.5 3.5 0 1 0 15.5 13 3.5 3.5 0 0 0 12 9.5zm6.25-3.25a1.25 1.25 0 1 1-1.25 1.25 1.25 1.25 0 0 1 1.25-1.25z' },
-                    { href: 'https://www.linkedin.com/company/dd2-business-group/', label: 'LinkedIn', path: 'M6.94 8.5H3.56V20h3.38V8.5zM5.25 3A1.97 1.97 0 1 0 5.3 6.94 1.97 1.97 0 0 0 5.25 3zM20.44 12.47c0-3.15-1.68-4.61-3.92-4.61a3.4 3.4 0 0 0-3.06 1.69V8.5H10.1c.04.69 0 11.5 0 11.5h3.37v-6.42c0-.34.02-.68.13-.92a1.84 1.84 0 0 1 1.72-1.23c1.22 0 1.7.93 1.7 2.3V20h3.38z' },
+                    { href: 'https://www.facebook.com/', label: 'Facebook', path: 'M14 8h2V4h-2c-2.2 0-4 1.8-4 4v2H7v4h3v6h4v-6h3l1-4h-4V8z' },
+                    { href: 'https://www.instagram.com/', label: 'Instagram', path: 'M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5A5.5 5.5 0 1 1 6.5 13 5.5 5.5 0 0 1 12 7.5zm0 2A3.5 3.5 0 1 0 15.5 13 3.5 3.5 0 0 0 12 9.5zm6.25-3.25a1.25 1.25 0 1 1-1.25 1.25 1.25 1.25 0 0 1 1.25-1.25z' },
+                    { href: 'https://www.linkedin.com/', label: 'LinkedIn', path: 'M6.94 8.5H3.56V20h3.38V8.5zM5.25 3A1.97 1.97 0 1 0 5.3 6.94 1.97 1.97 0 0 0 5.25 3zM20.44 12.47c0-3.15-1.68-4.61-3.92-4.61a3.4 3.4 0 0 0-3.06 1.69V8.5H10.1c.04.69 0 11.5 0 11.5h3.37v-6.42c0-.34.02-.68.13-.92a1.84 1.84 0 0 1 1.72-1.23c1.22 0 1.7.93 1.7 2.3V20h3.38z' },
                   ].map((social) => (
                     <a
                       key={social.label}

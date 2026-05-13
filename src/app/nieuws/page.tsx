@@ -4,19 +4,19 @@ import PageHeader from '@/components/shared/PageHeader';
 import CtaSection from '@/components/shared/CtaSection';
 import { ArrowIcon, CalendarIcon } from '@/components/shared/icons';
 
-export const metadata = { title: 'DD2 Nieuws | Laatste Nieuws' };
+export const metadata = { title: 'NEXUS Nieuws | Laatste Nieuws' };
 
 const articles = [
-  { title: 'DD2 Outdoor Festival – Plasage Beachbar', date: '29 juni 2025', tag: 'Thema Event', excerpt: 'Terugblik op een legendarische avond aan Beachbar Plasage te Houthalen. Ondernemers samenbrengen in een unieke setting.', img: '/gallery/events/plasage-beachbar-2025.jpg' },
-  { title: 'DD2 Around The World In 80 Minutes', date: '2 april 2025', tag: 'Thema Event', excerpt: 'DD2 Around The World in 80 Minutes – Where Business Meets Adventure. Meer dan 220 zakelijke professionals.', img: '/gallery/events/around-the-world-2025.jpg' },
-  { title: 'DD2 On Tour Brouwerij Martens', date: '30 december 2024', tag: 'On Tour', excerpt: 'Meer dan 100 ondernemers op exclusieve rondleiding door de historische brouwerij sinds 1758.', img: '/gallery/events/brouwerij-martens-2024.jpg' },
-  { title: 'DD2 Future Forward 2042', date: '11 november 2024', tag: 'Thema Event', excerpt: 'Op vrijdag 24 oktober brachten we meer dan 200 visionaire ondernemers samen voor een toekomstgericht netwerkevent.', img: '/gallery/events/future-forward-2024.jpg' },
-  { title: 'DD2 On Tour Zolder', date: '26 augustus 2024', tag: 'On Tour', excerpt: 'VIP-ervaring die racen combineert met strategisch netwerken op het circuit van Zolder.', img: '/gallery/events/zolder-2024.jpg' },
-  { title: 'DD2 Cafe XXL Outdoor', date: '5 juli 2024', tag: 'DD2 Café', excerpt: 'Met 170 ondernemers beleefden we samen een onvergetelijke zomer netwerk ervaring.', img: '/gallery/events/cafe-xxl-2024.jpg' },
-  { title: 'Tafel Van Johan', date: '3 juni 2024', tag: 'Partner Event', excerpt: 'Een nieuw innovatief concept. Een platform dat ondernemers verenigt tijdens belangrijke groeifases.', img: '/gallery/events/tafel-van-johan-2024.jpg' },
-  { title: 'DD2 On Tour – Segers LTC', date: '2 april 2024', tag: 'On Tour', excerpt: 'Exclusieve kijk achter de schermen van het logistiek trainingscentrum.', img: '/gallery/events/segers-ltc-2024.jpg' },
-  { title: 'DD2 Wonder Women 2024', date: '9 maart 2024', tag: 'Thema Event', excerpt: 'Een viering met meer dan 150 vrouwelijke ondernemers en business leaders.', img: '/gallery/events/wonder-women-2024.jpg' },
-  { title: 'DD2 Valentine Connections 2024', date: '28 februari 2024', tag: 'Thema Event', excerpt: 'Met meer dan 170 deelnemers bewezen we dat grootschalige events toch intiem kunnen zijn.', img: '/gallery/events/valentine-2024.jpg' },
+  { title: 'NEXUS Outdoor Festival – Lakeside Beach Club', date: '29 juni 2025', tag: 'Thema Event', excerpt: 'Terugblik op een zomerse netwerkavond aan de waterkant. Ondernemers samenbrengen in een unieke open-air setting.', img: '/gallery/events/plasage-beachbar-2025.jpg' },
+  { title: 'NEXUS Around The World In 80 Minutes', date: '2 april 2025', tag: 'Thema Event', excerpt: 'NEXUS Around The World in 80 Minutes – Where Business Meets Adventure. Meer dan 220 zakelijke professionals.', img: '/gallery/events/around-the-world-2025.jpg' },
+  { title: 'NEXUS On Tour – Craft Brewery', date: '30 december 2024', tag: 'On Tour', excerpt: 'Meer dan 100 ondernemers op exclusieve rondleiding door een historische ambachtelijke brouwerij.', img: '/gallery/events/brouwerij-martens-2024.jpg' },
+  { title: 'NEXUS Future Forward 2042', date: '11 november 2024', tag: 'Thema Event', excerpt: 'Op vrijdag 24 oktober brachten we meer dan 200 visionaire ondernemers samen voor een toekomstgericht netwerkevent.', img: '/gallery/events/future-forward-2024.jpg' },
+  { title: 'NEXUS On Tour – Racing Circuit', date: '26 augustus 2024', tag: 'On Tour', excerpt: 'VIP-ervaring die racen combineert met strategisch netwerken op een iconisch circuit.', img: '/gallery/events/zolder-2024.jpg' },
+  { title: 'NEXUS Cafe XXL Outdoor', date: '5 juli 2024', tag: 'NEXUS Café', excerpt: 'Met 170 ondernemers beleefden we samen een onvergetelijke zomer netwerk ervaring.', img: '/gallery/events/cafe-xxl-2024.jpg' },
+  { title: 'Executive Dining Experience', date: '3 juni 2024', tag: 'Partner Event', excerpt: 'Een nieuw innovatief concept. Een platform dat ondernemers verenigt tijdens belangrijke groeifases.', img: '/gallery/events/tafel-van-johan-2024.jpg' },
+  { title: 'NEXUS On Tour – Logistics Hub', date: '2 april 2024', tag: 'On Tour', excerpt: 'Exclusieve kijk achter de schermen van een state-of-the-art logistiek centrum.', img: '/gallery/events/segers-ltc-2024.jpg' },
+  { title: 'NEXUS Wonder Women 2024', date: '9 maart 2024', tag: 'Thema Event', excerpt: 'Een viering met meer dan 150 vrouwelijke ondernemers en business leaders.', img: '/gallery/events/wonder-women-2024.jpg' },
+  { title: 'NEXUS Valentine Connections 2024', date: '28 februari 2024', tag: 'Thema Event', excerpt: 'Met meer dan 170 deelnemers bewezen we dat grootschalige events toch intiem kunnen zijn.', img: '/gallery/events/valentine-2024.jpg' },
 ];
 
 export default function NieuwsPage() {
@@ -25,10 +25,10 @@ export default function NieuwsPage() {
       <Navbar activePath="/nieuws" />
 
       <PageHeader
-        eyebrow="DD2 Nieuws"
+        eyebrow="NEXUS Nieuws"
         titleWhite="Laatste"
         titleGold="nieuws"
-        description="Blijf op de hoogte van alle DD2 events en activiteiten."
+        description="Blijf op de hoogte van alle NEXUS events en activiteiten."
         primaryCta={{ label: 'Bekijk kalender', href: '/kalender' }}
         secondaryCta={{ label: 'Bekijk eventgalerij', href: '/eventsgalerij' }}
       />
@@ -80,7 +80,7 @@ export default function NieuwsPage() {
       </section>
 
       <CtaSection
-        heading={<>Wil je deze events zelf<br />beleven als DD2 partner?</>}
+        heading={<>Wil je deze events zelf<br />beleven als NEXUS partner?</>}
         ctaLabel="Word partner"
         ctaHref="/info-partner"
       />

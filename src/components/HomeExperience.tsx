@@ -42,11 +42,11 @@ const quickActions = [
   },
   {
     title: 'Ik wil een event organiseren',
-    text: 'Ontdek de ruimtes, mogelijkheden en sfeer van DD2 Venue.',
-    href: '/dd2-venue',
+    text: 'Ontdek de ruimtes, mogelijkheden en sfeer van NEXUS Venue.',
+    href: '/nexus-venue',
   },
   {
-    title: 'Ik zoek een DD2 partner',
+    title: 'Ik zoek een NEXUS partner',
     text: 'Zoek gericht in het netwerk op naam, sector of expertise.',
     href: '/partners',
   },
@@ -105,18 +105,18 @@ export default function HomeExperience() {
       <main>
         <section className="dd2-grid-bg relative overflow-hidden border-b border-[#262626] pt-24 md:pt-28">
           <div className="absolute inset-0 z-0 overflow-hidden">
-            <video autoPlay muted loop playsInline className="h-full w-full object-cover opacity-[0.34]">
+            <video autoPlay muted loop playsInline className="h-full w-full object-cover opacity-[0.55]">
               <source src="/videos/website-banner.mp4" type="video/mp4" />
             </video>
-            <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,8,8,0.72)_0%,rgba(8,8,8,0.52)_42%,rgba(8,8,8,0.3)_100%)]" />
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_65%_42%,rgba(201,168,76,0.12),transparent_34%)]" />
+            <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,8,8,0.75)_0%,rgba(8,8,8,0.50)_45%,rgba(8,8,8,0.30)_100%)]" />
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_65%_42%,rgba(201,168,76,0.10),transparent_34%)]" />
           </div>
 
-          <div className="relative z-10 mx-auto grid min-h-[calc(100vh-96px)] max-w-[1400px] items-center gap-12 px-6 pb-12 pt-6 lg:grid-cols-[0.95fr_1.05fr] lg:gap-8 lg:pb-0 lg:pt-12">
+          <div className="relative z-10 mx-auto flex min-h-[calc(100vh-96px)] max-w-[1400px] items-center px-6 pb-12 pt-6 lg:pb-0 lg:pt-12">
             <div className="max-w-[720px]">
               <h1 className="font-display text-[44px] leading-[0.98] tracking-[-0.04em] md:text-[72px] lg:text-[92px]">
                 <span className="dd2-hero-line block text-white">
-                  DD2: <span className="text-[#C9A84C]">Het</span>
+                  NEXUS: <span className="text-[#C9A84C]">Het</span>
                 </span>
                 <span className="dd2-hero-line block text-[#C9A84C]">business</span>
                 <span className="dd2-hero-line block text-[#737373]">netwerk dat</span>
@@ -124,7 +124,7 @@ export default function HomeExperience() {
               </h1>
 
               <p className="dd2-hero-copy mt-10 max-w-2xl text-[15px] leading-[1.7] text-[#d4d4d4] md:text-base">
-                DD2 combineert een krachtig business netwerk, een unieke eventlocatie
+                NEXUS combineert een krachtig business netwerk, een unieke eventlocatie
                 en een creatief media-team. Kies meteen wat u zoekt.
               </p>
 
@@ -132,19 +132,10 @@ export default function HomeExperience() {
                 <a href="/info-partner" className="dd2-button dd2-button-primary">
                   Partner worden
                 </a>
-                <a href="/dd2-venue" className="dd2-button dd2-button-outline">
+                <a href="/nexus-venue" className="dd2-button dd2-button-outline">
                   Locatie huren
                 </a>
               </div>
-            </div>
-
-            <div className="dd2-hero-brochure relative min-h-[320px] lg:min-h-[680px]">
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_55%_48%,rgba(201,168,76,0.18),transparent_34%)]" />
-              <img
-                src="/gallery/services/cover-3d.png"
-                alt="DD2 emblem"
-                className="absolute left-[55%] top-[54%] w-[138%] max-w-none -translate-x-1/2 -translate-y-1/2 opacity-[0.72] mix-blend-screen md:w-[120%] lg:left-[58%] lg:top-[53%] lg:w-[125%]"
-              />
             </div>
           </div>
         </section>
@@ -189,13 +180,13 @@ export default function HomeExperience() {
             <div>
               <h2 className="font-display text-[40px] uppercase leading-[1.02] tracking-[-0.04em] md:text-[54px] lg:text-[70px]">
                 <span className="block lg:whitespace-nowrap">
-                  <span className="text-white">DD2:</span>{' '}
+                  <span className="text-white">NEXUS:</span>{' '}
                   <span className="text-[#C9A84C]">Veel meer dan een unieke</span>
                 </span>
                 <span className="block text-[#C9A84C]">business locatie</span>
               </h2>
               <p className="dd2-section-copy mt-6 max-w-[800px]">
-                Bij DD2 kan u genieten van een unieke combinatie van een
+                Bij NEXUS kan u genieten van een unieke combinatie van een
                 state-of-the-art business event locatie, een dynamisch netwerk dat
                 werkt en een in-house DD Media event- en productiebureau. Stuk voor
                 stuk strategisch gekozen om uw (online) zichtbaarheid en
@@ -204,7 +195,7 @@ export default function HomeExperience() {
               </p>
             </div>
             <a
-              href="/dd2-connect"
+              href="/nexus-connect"
               className="dd2-link inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-[#C9A84C]"
             >
               Ontdek de drie pijlers
@@ -214,10 +205,10 @@ export default function HomeExperience() {
 
           <div className="mt-12 grid gap-4 lg:grid-cols-[1.28fr_0.92fr]">
             <div className="dd2-media-frame aspect-[4/5] lg:aspect-[1.05/0.9]">
-              <img src="/gallery/network/network-11.jpg" alt="DD2 networking" className="dd2-media-image" />
+              <img src="/gallery/network/network-11.jpg" alt="NEXUS networking" className="dd2-media-image" />
             </div>
             <div className="dd2-media-frame aspect-[3/4] lg:aspect-[0.76/1]">
-              <img src="/gallery/venue/interior-023.jpg" alt="DD2 venue" className="dd2-media-image" />
+              <img src="/gallery/venue/interior-023.jpg" alt="NEXUS venue" className="dd2-media-image" />
             </div>
           </div>
 
@@ -249,7 +240,7 @@ export default function HomeExperience() {
                   Topbedrijven
                 </p>
                 <p className="mt-4 max-w-[320px] text-sm leading-[1.625]">
-                  Bedrijven en ondernemers die samen het DD2 netwerk vormen.
+                  Bedrijven en ondernemers die samen het NEXUS netwerk vormen.
                 </p>
               </div>
             </div>
@@ -259,7 +250,7 @@ export default function HomeExperience() {
         <section className="mx-auto max-w-[1400px] px-6 py-24 md:py-32">
           <div className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
             <div className="max-w-[780px]">
-              <p className="dd2-eyebrow mb-5 text-[#C9A84C]">DD2 network</p>
+              <p className="dd2-eyebrow mb-5 text-[#C9A84C]">NEXUS network</p>
               <h2 className="font-display text-[38px] uppercase leading-[1.02] tracking-[-0.04em] md:text-[52px] lg:text-[68px]">
                 <span className="block text-white">
                   Connecteer <span className="text-[#C9A84C]">met meer</span>
@@ -271,17 +262,17 @@ export default function HomeExperience() {
             <div className="border-l border-[rgba(201,168,76,0.2)] pl-0 text-left text-sm leading-[1.7] text-[#a3a3a3] md:text-[15px] lg:pl-8">
               <div className="max-w-[580px] space-y-5">
                 <p>
-                  DD2 is meer dan een unieke locatie. Het is ook een zakelijk
+                  NEXUS is meer dan een unieke locatie. Het is ook een zakelijk
                   platform waar we het ideale evenement organiseren om uw netwerk uit
                   te breiden en/of te versterken. Elk jaar organiseren we 3 grote
-                  thema-events, 4 DD2 Cafe&apos;s in onze eigen DD2 Man Cave en gaan we
-                  met DD2 Cafe On Tour 3 x op bezoek bij een ondernemer voor een glimp
+                  thema-events, 4 NEXUS Cafe&apos;s in onze eigen NEXUS Man Cave en gaan we
+                  met NEXUS Cafe On Tour 3 x op bezoek bij een ondernemer voor een glimp
                   achter de schermen en de ondernemer nog beter te leren kennen.
                 </p>
                 <p>
-                  Voorts bent u als DD2 partner ook van harte welkom op 2 exclusieve
-                  Partner Events per jaar: de nieuwjaarsreceptie van de LOC en de
-                  vibes op het circuit van Zolder.
+                  Voorts bent u als NEXUS partner ook van harte welkom op 2 exclusieve
+                  Partner Events per jaar: de nieuwjaarsreceptie en de
+                  Racing Circuit VIP Experience.
                 </p>
                 <p>
                   Elk event is zorgvuldig georganiseerd met oog op het leggen van de
@@ -298,7 +289,7 @@ export default function HomeExperience() {
                   <img
                     key={slide}
                     src={slide}
-                    alt={`DD2 slide ${index + 1}`}
+                    alt={`NEXUS slide ${index + 1}`}
                     className={`absolute inset-0 h-full w-full object-cover transition-all duration-700 ease-out ${
                       activeSlide === index ? 'scale-100 opacity-100' : 'scale-105 opacity-0'
                     }`}
@@ -382,8 +373,8 @@ export default function HomeExperience() {
             Aankomende evenementen
           </h2>
           <p className="dd2-section-copy mt-6 max-w-3xl">
-            Als DD2 business partner ben je steeds van harte welkom op al onze
-            netwerkevents. Wil je graag eens komen ervaren wat het DD2 netwerk
+            Als NEXUS business partner ben je steeds van harte welkom op al onze
+            netwerkevents. Wil je graag eens komen ervaren wat het NEXUS netwerk
             voor jou kan betekenen? Bekijk de kalender of lees meer over partner worden.
           </p>
 
@@ -393,7 +384,7 @@ export default function HomeExperience() {
             </div>
             <div className="mt-4 grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
               <div className="font-display text-[30px] uppercase leading-[1.02] tracking-[-0.03em] md:text-[44px]">
-                Het volgende DD2 netwerk event begint over:
+                Het volgende NEXUS netwerk event begint over:
               </div>
               <div className="grid grid-cols-5 gap-1 md:gap-3">
                 {countdown.map((item) => (
@@ -416,14 +407,14 @@ export default function HomeExperience() {
           <article className="dd2-card mt-6 overflow-hidden">
             <div className="dd2-media-frame aspect-[21/9] border-0 border-b border-[#262626]">
               <img
-                src="/gallery/events/BOOSTBUSTERS-EMAIL-2-1024x767.jpg"
-                alt="DD2 Boostbusters"
+                src="/gallery/events/around-the-world-2025.jpg"
+                alt="NEXUS Boostbusters"
                 className="dd2-media-image object-cover object-[center_14%]"
               />
             </div>
             <div className="p-6 md:p-8">
               <h3 className="font-display text-[32px] uppercase tracking-[-0.03em] text-white md:text-[42px]">
-                DD2-Boostbusters-
+                NEXUS-Boostbusters-
               </h3>
               <p className="mt-3 font-display text-xl uppercase tracking-[-0.03em] text-[#C9A84C] md:text-[28px]">
                 23-April-2026
@@ -454,11 +445,11 @@ export default function HomeExperience() {
             <div className="mx-auto max-w-[1020px] text-center">
               <h2 className="font-display text-[38px] uppercase leading-[1.02] tracking-[-0.04em] md:text-[52px] lg:text-[68px]">
                 <span className="text-white">Throwback naar </span>
-                <span className="text-[#C9A84C]">DD2 events</span>
+                <span className="text-[#C9A84C]">NEXUS events</span>
               </h2>
               <p className="dd2-section-copy mx-auto mt-6 max-w-3xl">
                 Ondernemers connecteren op een leuke, creatieve en doelgerichte
-                manier. Daarvoor halen we alles uit de kast bij DD2. En met
+                manier. Daarvoor halen we alles uit de kast bij NEXUS. En met
                 resultaat. Graag nemen we u nog even mee om te genieten van enkele
                 recente events.
               </p>
@@ -504,10 +495,10 @@ export default function HomeExperience() {
           <div className="grid gap-8 lg:grid-cols-[1fr_auto]">
             <div>
               <h2 className="font-display text-[38px] uppercase leading-[1.02] tracking-[-0.04em] md:text-[52px] lg:text-[64px]">
-                <span className="text-[#C9A84C]">DD2 business partners in de kijker</span>
+                <span className="text-[#C9A84C]">NEXUS business partners in de kijker</span>
               </h2>
               <p className="dd2-section-copy mt-6 max-w-3xl">
-                Dagelijks zijn onze DD2 Business Partners in de weer om hun
+                Dagelijks zijn onze NEXUS Business Partners in de weer om hun
                 TOP-bedrijven te runnen en opportuniteiten te ontdekken en
                 verzilveren. Via ons platform geven we u een overzicht van wie
                 onze ondernemers zijn en waar ze zo mee bezig zijn.
@@ -558,17 +549,17 @@ export default function HomeExperience() {
           <div className="mx-auto grid max-w-[1240px] items-center gap-16 lg:grid-cols-[0.85fr_1.15fr]">
             <div className="flex justify-center lg:justify-start">
               <div className="flex h-28 w-28 items-center justify-center rounded-full border-[1.5px] border-[#C9A84C] bg-[#C9A84C] font-display text-2xl uppercase text-[#080808]">
-                DD2
+                NEXUS
               </div>
             </div>
             <div className="max-w-2xl">
               <h2 className="font-display text-4xl uppercase leading-[1.02] tracking-[-0.03em] md:text-[56px]">
                 <span className="text-[#080808]">Sluit je ook aan bij het </span>
-                <span className="text-[#C9A84C]">DD2 netwerk</span>
+                <span className="text-[#C9A84C]">NEXUS netwerk</span>
               </h2>
               <p className="mt-6 max-w-xl text-sm leading-[1.625] text-[#525252] md:text-base">
                 Geniet van de vele zakelijke opportuniteiten en connecteer vandaag
-                nog met meer dan 140 DD2 businesspartners.
+                nog met meer dan 140 NEXUS businesspartners.
               </p>
               <a href="/info-partner" className="dd2-button dd2-button-primary mt-8 inline-flex">
                 Info partner worden

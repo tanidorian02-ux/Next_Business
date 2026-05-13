@@ -90,9 +90,9 @@ export function useChatSession({
 
     const topics = new Set<string>()
     for (const text of userTexts) {
-      if (/(partner|connect|lid|membership)/i.test(text)) topics.add('interesse in DD2 Connect of partner worden')
+      if (/(partner|connect|lid|membership)/i.test(text)) topics.add('interesse in NEXUS Connect of partner worden')
       if (/(zaal|venue|reserver|huur|event|evenement|personen)/i.test(text)) topics.add('zaalverhuur of event organiseren')
-      if (/(media|video|foto|branding|webdesign|starbizz)/i.test(text)) topics.add('DD2 Media diensten')
+      if (/(media|video|foto|branding|webdesign|starbizz)/i.test(text)) topics.add('NEXUS Media diensten')
       if (/(kalender|agenda|aankomende|event)/i.test(text)) topics.add('events of kalender')
       if (/(contact|esther|telefoon|mail)/i.test(text)) topics.add('contact met Esther')
     }

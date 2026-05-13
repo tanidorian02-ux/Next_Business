@@ -16,10 +16,10 @@ const dmMono = DM_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'DD2 Partners | Business Locatie',
-  description: 'Ontdek de TOPbedrijven waar u direct mee kan connecteren. DD2 Business Partners netwerk in Lommel.',
+  title: 'NEXUS Partners | Business Locatie',
+  description: 'Ontdek de TOPbedrijven waar u direct mee kan connecteren. NEXUS Business Partners netwerk in Lommel.',
   icons: {
-    icon: '/logos/DD2-LOGO-NORM.png',
+    icon: '/logos/NEXUS-LOGO-NORM.svg',
   },
 };
 

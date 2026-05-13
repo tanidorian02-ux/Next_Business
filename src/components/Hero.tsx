@@ -75,7 +75,7 @@ export default function Hero() {
         </span>
 
         <h1 className="text-[clamp(2.5rem,6vw,4.5rem)] font-black text-primary leading-[1.1] mb-4 tracking-tight flex flex-wrap justify-center gap-x-[0.3em]">
-          {['DD2', 'Business', 'Partners'].map((word, i) => (
+          {['NEXUS', 'Business', 'Partners'].map((word, i) => (
             <span
               key={word}
               className="inline-block opacity-0 translate-y-10 blur-[8px] animate-word-reveal"

@@ -21,7 +21,7 @@ function buildRequest(
       Authorization:  `Bearer ${apiKey}`,
       'Content-Type': 'application/json',
       'HTTP-Referer': process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000',
-      'X-Title':      'Nora - DD2 Business Group',
+      'X-Title':      'Nora - NEXUS Business Partners',
     },
     body: JSON.stringify({
       model,
@@ -97,7 +97,7 @@ export async function POST(req: NextRequest) {
     { role: 'system', content: SYSTEM_PROMPT[langue] },
     ...(contextSummary ? [{
       role: 'system',
-      content: `Korte gesprekscontext uit oudere berichten. Gebruik dit alleen als het relevant is voor de huidige vraag. De DD2 kennisbank en de huidige vraag hebben altijd voorrang. ${contextSummary}`,
+      content: `Korte gesprekscontext uit oudere berichten. Gebruik dit alleen als het relevant is voor de huidige vraag. De NEXUS kennisbank en de huidige vraag hebben altijd voorrang. ${contextSummary}`,
     }] : []),
     ...history,
     { role: 'user', content: message },

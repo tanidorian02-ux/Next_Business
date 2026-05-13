@@ -2,33 +2,33 @@ import Navbar from '@/components/shared/Navbar';
 import Footer from '@/components/shared/Footer';
 import PageHeader from '@/components/shared/PageHeader';
 
-export const metadata = { title: 'DD2 Eventsgalerij | Onze Events in Beeld' };
+export const metadata = { title: 'NEXUS Eventsgalerij | Onze Events in Beeld' };
 
 const events = [
-  { title: 'DD2 Outdoor Festival – Plasage Beachbar', date: 'Juni 2025', img: '/gallery/events/plasage-beachbar-2025.jpg' },
-  { title: 'DD2 Around The World In 80 Minutes', date: 'April 2025', img: '/gallery/events/around-the-world-2025.jpg' },
-  { title: 'DD2 On Tour Brouwerij Martens', date: 'December 2024', img: '/gallery/events/brouwerij-martens-2024.jpg' },
-  { title: 'DD2 Future Forward 2042', date: 'November 2024', img: '/gallery/events/future-forward-2024.jpg' },
-  { title: 'DD2 On Tour Zolder', date: 'Augustus 2024', img: '/gallery/events/zolder-2024.jpg' },
-  { title: 'DD2 Cafe XXL Outdoor', date: 'Juli 2024', img: '/gallery/events/cafe-xxl-2024.jpg' },
-  { title: 'Tafel Van Johan', date: 'Juni 2024', img: '/gallery/events/tafel-van-johan-2024.jpg' },
-  { title: 'DD2 On Tour – Segers LTC', date: 'April 2024', img: '/gallery/events/segers-ltc-2024.jpg' },
-  { title: 'DD2 Wonder Women 2024', date: 'Maart 2024', img: '/gallery/events/wonder-women-2024.jpg' },
-  { title: 'DD2 Valentine Connections 2024', date: 'Februari 2024', img: '/gallery/events/valentine-2024.jpg' },
-  { title: 'DD2 Halloween Connection 2023', date: 'Oktober 2023', img: '/gallery/events/halloween-2023.jpg' },
-  { title: 'DD2 Summer Fusion', date: 'Juni 2023', img: '/gallery/events/summer-fusion-2023.jpg' },
-  { title: 'DD2 On Tour Melis Events', date: 'Juni 2023', img: '/gallery/events/on-tour-melis-2023.jpg' },
-  { title: 'DD2 Wonder Women', date: 'April 2023', img: '/gallery/events/wonder-women-2023.jpg' },
-  { title: 'DD2 Time Connections', date: 'Maart 2023', img: '/gallery/events/time-connections-2023.jpg' },
-  { title: 'DD2 On Tour Noust', date: 'Februari 2023', img: '/gallery/events/on-tour-noust-2023.jpg' },
-  { title: 'DD2 On Tour Sleep Design', date: 'Februari 2023', img: '/gallery/events/on-tour-sleep-design-2022.jpg' },
+  { title: 'NEXUS Outdoor Festival – Lakeside Beach Club', date: 'Juni 2025', img: '/gallery/events/plasage-beachbar-2025.jpg' },
+  { title: 'NEXUS Around The World In 80 Minutes', date: 'April 2025', img: '/gallery/events/around-the-world-2025.jpg' },
+  { title: 'NEXUS On Tour – Craft Brewery', date: 'December 2024', img: '/gallery/events/brouwerij-martens-2024.jpg' },
+  { title: 'NEXUS Future Forward 2042', date: 'November 2024', img: '/gallery/events/future-forward-2024.jpg' },
+  { title: 'NEXUS On Tour – Racing Circuit', date: 'Augustus 2024', img: '/gallery/events/zolder-2024.jpg' },
+  { title: 'NEXUS Cafe XXL Outdoor', date: 'Juli 2024', img: '/gallery/events/cafe-xxl-2024.jpg' },
+  { title: 'Executive Dining Experience', date: 'Juni 2024', img: '/gallery/events/tafel-van-johan-2024.jpg' },
+  { title: 'NEXUS On Tour – Logistics Hub', date: 'April 2024', img: '/gallery/events/segers-ltc-2024.jpg' },
+  { title: 'NEXUS Wonder Women 2024', date: 'Maart 2024', img: '/gallery/events/wonder-women-2024.jpg' },
+  { title: 'NEXUS Valentine Connections 2024', date: 'Februari 2024', img: '/gallery/events/valentine-2024.jpg' },
+  { title: 'NEXUS Halloween Connection 2023', date: 'Oktober 2023', img: '/gallery/events/halloween-2023.jpg' },
+  { title: 'NEXUS Summer Fusion', date: 'Juni 2023', img: '/gallery/events/summer-fusion-2023.jpg' },
+  { title: 'NEXUS On Tour – Production Studio', date: 'Juni 2023', img: '/gallery/events/on-tour-melis-2023.jpg' },
+  { title: 'NEXUS Wonder Women', date: 'April 2023', img: '/gallery/events/wonder-women-2023.jpg' },
+  { title: 'NEXUS Time Connections', date: 'Maart 2023', img: '/gallery/events/time-connections-2023.jpg' },
+  { title: 'NEXUS On Tour – Heritage Venue', date: 'Februari 2023', img: '/gallery/events/on-tour-noust-2023.jpg' },
+  { title: 'NEXUS On Tour – Innovation Lab', date: 'Februari 2023', img: '/gallery/events/on-tour-sleep-design-2022.jpg' },
   { title: 'Table Connections 2022', date: 'November 2022', img: '/gallery/events/table-connections-2022.jpg' },
   { title: 'Winter Edition 2022', date: 'December 2022', img: '/gallery/events/winter-2022.jpg' },
-  { title: 'DD2 Cafe Garden', date: 'April 2022', img: '/gallery/events/cafe-garden-2022.jpg' },
-  { title: 'DD2 Cafe', date: 'Mei 2022', img: '/gallery/events/cafe-mei-2022.jpg' },
-  { title: 'Gielen Workshop', date: 'Maart 2022', img: '/gallery/events/gielen-workshop-2022.jpg' },
-  { title: 'Superprix Carrera Cup Zolder', date: 'Juni 2022', img: '/gallery/events/zolder-2022.jpg' },
-  { title: 'Rotary Event 2022', date: 'Oktober 2022', img: '/gallery/events/rotary-dining-2022.jpg' },
+  { title: 'NEXUS Cafe Garden', date: 'April 2022', img: '/gallery/events/cafe-garden-2022.jpg' },
+  { title: 'NEXUS Cafe', date: 'Mei 2022', img: '/gallery/events/cafe-mei-2022.jpg' },
+  { title: 'Industry Workshop', date: 'Maart 2022', img: '/gallery/events/gielen-workshop-2022.jpg' },
+  { title: 'Circuit Racing Experience', date: 'Juni 2022', img: '/gallery/events/zolder-2022.jpg' },
+  { title: 'Business Networking Evening 2022', date: 'Oktober 2022', img: '/gallery/events/rotary-dining-2022.jpg' },
 ];
 
 export default function EventsgalerijPage() {
@@ -37,10 +37,10 @@ export default function EventsgalerijPage() {
       <Navbar activePath="/eventsgalerij" />
 
       <PageHeader
-        eyebrow="DD2 Gallerij"
+        eyebrow="NEXUS Gallerij"
         titleWhite="Onze events"
         titleGold="in beeld"
-        description="DD2 events: gezellig, mooi, lekker en... mét rendement voor iedere netwerker."
+        description="NEXUS events: gezellig, mooi, lekker en... mét rendement voor iedere netwerker."
         primaryCta={{ label: 'Bekijk kalender', href: '/kalender' }}
         secondaryCta={{ label: 'Lees eventnieuws', href: '/nieuws' }}
       />

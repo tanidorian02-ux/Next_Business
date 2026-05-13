@@ -44,7 +44,7 @@ export default function PartnersSection() {
             Ons Netwerk
           </span>
           <h2 className="text-[clamp(1.8rem,4vw,2.8rem)] font-extrabold text-primary mb-3 tracking-tight">
-            Opportuniteiten in ons DD2 netwerk
+            Opportuniteiten in ons NEXUS netwerk
           </h2>
           <p className="text-[1.05rem] text-text-light max-w-[500px] mx-auto">
             Meer dan <strong className="text-accent">160 business partners</strong> verspreid over diverse sectoren

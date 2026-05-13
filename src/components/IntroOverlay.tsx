@@ -7,14 +7,14 @@ export default function IntroOverlay() {
   const [alreadySeen, setAlreadySeen] = useState(false);
 
   useEffect(() => {
-    if (sessionStorage.getItem('dd2-intro-seen')) {
+    if (sessionStorage.getItem('nexus-intro-seen')) {
       setAlreadySeen(true);
       setHidden(true);
       return;
     }
     const timer = setTimeout(() => {
       setHidden(true);
-      sessionStorage.setItem('dd2-intro-seen', '1');
+      sessionStorage.setItem('nexus-intro-seen', '1');
     }, 1400);
     return () => clearTimeout(timer);
   }, []);
@@ -29,9 +29,9 @@ export default function IntroOverlay() {
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/logos/DD2-LOGO-NORM.png"
-        alt="DD2"
-        className="w-[120px] animate-intro-logo"
+        src="/logos/NEXUS-LOGO-NORM.svg"
+        alt="NEXUS"
+        className="w-[180px] animate-intro-logo"
       />
     </div>
   );

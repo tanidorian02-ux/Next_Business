@@ -4,24 +4,24 @@ import PageHeader from '@/components/shared/PageHeader';
 import CtaSection from '@/components/shared/CtaSection';
 import { ArrowIcon, CalendarIcon } from '@/components/shared/icons';
 
-export const metadata = { title: 'DD2 Kalender | Evenementen' };
+export const metadata = { title: 'NEXUS Kalender | Evenementen' };
 
 const nextEvent = {
-  title: 'DD2 Boostbusters',
+  title: 'NEXUS Boostbusters',
   date: '23 April 2026',
   time: '21:00 - 23:30',
   tag: 'Netwerk Event',
 };
 
 const pastEvents = [
-  { title: 'LOC Nieuwjaarsreceptie', date: '16 januari 2026', time: '18:30', tag: 'Partner Event' },
-  { title: 'DD2 Café', date: '18 december 2025', time: '19:00', tag: 'DD2 Café' },
+  { title: 'New Year\'s Business Reception', date: '16 januari 2026', time: '18:30', tag: 'Partner Event' },
+  { title: 'NEXUS Café', date: '18 december 2025', time: '19:00', tag: 'NEXUS Café' },
   { title: 'Deadly Dinner Connections', date: '6 november 2025', time: '19:00', tag: 'Thema Event' },
-  { title: 'DD2 Outdoor Festival – Plasage Beachbar', date: '29 juni 2025', time: '', tag: 'Thema Event' },
-  { title: 'DD2 Around The World In 80 Minutes', date: '2 april 2025', time: '', tag: 'Thema Event' },
-  { title: 'DD2 On Tour Brouwerij Martens', date: 'December 2024', time: '', tag: 'On Tour' },
-  { title: 'DD2 Future Forward 2042', date: '24 oktober 2024', time: '', tag: 'Thema Event' },
-  { title: 'DD2 On Tour Zolder', date: '22 augustus 2024', time: '', tag: 'On Tour' },
+  { title: 'NEXUS Outdoor Festival – Lakeside Beach Club', date: '29 juni 2025', time: '', tag: 'Thema Event' },
+  { title: 'NEXUS Around The World In 80 Minutes', date: '2 april 2025', time: '', tag: 'Thema Event' },
+  { title: 'NEXUS On Tour – Craft Brewery', date: 'December 2024', time: '', tag: 'On Tour' },
+  { title: 'NEXUS Future Forward 2042', date: '24 oktober 2024', time: '', tag: 'Thema Event' },
+  { title: 'NEXUS On Tour – Racing Circuit', date: '22 augustus 2024', time: '', tag: 'On Tour' },
 ];
 
 export default function KalenderPage() {
@@ -30,10 +30,10 @@ export default function KalenderPage() {
       <Navbar activePath="/kalender" />
 
       <PageHeader
-        eyebrow="DD2 Agenda"
+        eyebrow="NEXUS Agenda"
         titleWhite="Aanstaande"
         titleGold="Evenementen"
-        description="Als DD2 business partner ben je steeds van harte welkom op al onze netwerkevents."
+        description="Als NEXUS business partner ben je steeds van harte welkom op al onze netwerkevents."
         primaryCta={{ label: 'Lees eventnieuws', href: '/nieuws' }}
         secondaryCta={{ label: 'Bekijk eventgalerij', href: '/eventsgalerij' }}
       />
@@ -60,7 +60,7 @@ export default function KalenderPage() {
                       {nextEvent.date}
                     </span>
                     <span className="text-[#737373]">{nextEvent.time}</span>
-                    <span className="text-[#737373]">DD2, Gerard Mercatorstraat 10, 3920 Lommel</span>
+                    <span className="text-[#737373]">NEXUS, Gerard Mercatorstraat 10, 3920 Lommel</span>
                   </div>
                 </div>
                 <a
@@ -112,7 +112,7 @@ export default function KalenderPage() {
       </section>
 
       <CtaSection
-        heading={<>Wil je komen ervaren wat DD2<br />voor jou kan betekenen?</>}
+        heading={<>Wil je komen ervaren wat NEXUS<br />voor jou kan betekenen?</>}
         ctaLabel="Neem contact op"
         ctaHref="/contact"
       />

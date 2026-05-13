@@ -20,8 +20,8 @@ export default function Navbar({ activePath }: { activePath?: string }) {
       <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-5">
         <a href="/">
           <img
-            src="/logos/SVG/dd2-logo.svg"
-            alt="DD2"
+            src="/logos/NEXUS-LOGO-NORM.svg"
+            alt="NEXUS"
             className="h-12 w-auto"
           />
         </a>

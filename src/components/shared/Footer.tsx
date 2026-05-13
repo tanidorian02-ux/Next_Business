@@ -43,7 +43,7 @@ export default function Footer() {
             <br />
             Voor Al Uw Bedrijfsevenementen,
             <br />
-            DD2 Netwerk
+            NEXUS Netwerk
             <br />
             en Media Creatie.
           </p>
@@ -63,7 +63,7 @@ export default function Footer() {
                   </svg>
                 </ContactIcon>
                 <div>
-                  <p>DD2</p>
+                  <p>NEXUS Partners</p>
                   <p>Gerard Mercatorstraat 10</p>
                   <p>3920 Lommel</p>
                 </div>
@@ -85,8 +85,8 @@ export default function Footer() {
                     <path d="m4 7 8 6 8-6" />
                   </svg>
                 </ContactIcon>
-                <a href="mailto:esther@dd2.be" className="transition-colors duration-300 hover:text-[#C9A84C]">
-                  esther@dd2.be
+                <a href="mailto:contact@nexus-partners.be" className="transition-colors duration-300 hover:text-[#C9A84C]">
+                  contact@nexus-partners.be
                 </a>
               </div>
               <div className="flex items-start gap-4">
@@ -106,13 +106,13 @@ export default function Footer() {
               Volg ons online
             </h4>
             <div className="mt-8 flex items-center gap-3">
-              <SocialIcon href="https://www.facebook.com/DD2businessgroup" label="Facebook">
+              <SocialIcon href="https://www.facebook.com/" label="Facebook">
                 <path d="M14 8h2V4h-2c-2.2 0-4 1.8-4 4v2H7v4h3v6h4v-6h3l1-4h-4V8z" />
               </SocialIcon>
-              <SocialIcon href="https://www.instagram.com/dd2_business_group_lommel/" label="Instagram">
+              <SocialIcon href="https://www.instagram.com/" label="Instagram">
                 <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5A5.5 5.5 0 1 1 6.5 13 5.5 5.5 0 0 1 12 7.5zm0 2A3.5 3.5 0 1 0 15.5 13 3.5 3.5 0 0 0 12 9.5zm6.25-3.25a1.25 1.25 0 1 1-1.25 1.25 1.25 1.25 0 0 1 1.25-1.25z" />
               </SocialIcon>
-              <SocialIcon href="https://www.linkedin.com/company/dd2-business-group/" label="LinkedIn">
+              <SocialIcon href="https://www.linkedin.com/" label="LinkedIn">
                 <path d="M6.94 8.5H3.56V20h3.38V8.5zM5.25 3A1.97 1.97 0 1 0 5.3 6.94 1.97 1.97 0 0 0 5.25 3zM20.44 12.47c0-3.15-1.68-4.61-3.92-4.61a3.4 3.4 0 0 0-3.06 1.69V8.5H10.1c.04.69 0 11.5 0 11.5h3.37v-6.42c0-.34.02-.68.13-.92a1.84 1.84 0 0 1 1.72-1.23c1.22 0 1.7.93 1.7 2.3V20h3.38z" />
               </SocialIcon>
             </div>
